@@ -1,4 +1,4 @@
-﻿name: Deploy ER manual to GitHub Pages
+name: Publish ER manual site
 on:
   push:
     branches: [main]
