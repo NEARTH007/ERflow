@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คู่มือการใช้งานระบบห้องฉุกเฉิน (ER)</title>
+<meta name="theme-color" content="#071a38">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/manual.css">
+</head>
+<body>
+<div class="layout home">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main id="main" tabindex="-1">
+    <header class="hero home-hero">
+      <canvas id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero-copy">
+        <div class="crumb"><span class="live-dot"></span> HOSxP · EMERGENCY DEPARTMENT</div>
+        <h1>คู่มือการใช้งาน<br><span>ระบบห้องฉุกเฉิน <b class="er-mark">ER</b></span></h1>
+        <p>ทุกขั้นตอนสำคัญ รวมไว้ในที่เดียว — ค้นหา เลือกบทบาท และตามเส้นทางผู้ป่วยได้อย่างมั่นใจ</p>
+        <div class="hero-stats" aria-label="ภาพรวมคู่มือ">
+          <div><strong>18</strong><span>หัวข้อ</span></div><i></i><div><strong>2</strong><span>บทบาทหลัก</span></div><i></i><div><strong>ER</strong><span>โฟกัสเดียว</span></div>
+        </div>
+        <a class="hero-cta" href="#patient-journey">เริ่มดูเส้นทางผู้ป่วย <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg class="hero-illustration" viewBox="0 0 640 380" role="presentation">
+          <defs>
+            <linearGradient id="dashFrame" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f6fcff"/><stop offset=".48" stop-color="#b8d8f7"/><stop offset="1" stop-color="#7ca9d9"/></linearGradient>
+            <linearGradient id="dashScreen" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#0b2853"/><stop offset=".55" stop-color="#102f61"/><stop offset="1" stop-color="#071b3e"/></linearGradient>
+            <linearGradient id="dashBlue" x1="0" x2="1"><stop stop-color="#36ddff"/><stop offset="1" stop-color="#668bff"/></linearGradient>
+            <linearGradient id="glassCard" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#163d75"/><stop offset="1" stop-color="#0d2855"/></linearGradient>
+            <pattern id="dashGrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#8ac8ff" stroke-opacity=".11" stroke-width="1"/></pattern>
+            <filter id="panelGlow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="12" result="b"/><feColorMatrix in="b" type="matrix" values="0 0 0 0 .1 0 0 0 0 .55 0 0 0 0 .95 0 0 0 .45 0" result="c"/><feMerge><feMergeNode in="c"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="lineGlow" x="-30%" y="-90%" width="160%" height="280%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <circle class="art-orbit orbit-a" cx="328" cy="188" r="163"/><circle class="art-orbit orbit-b" cx="328" cy="188" r="133"/>
+          <circle class="radar-ring radar-one" cx="328" cy="188" r="178"/><circle class="radar-ring radar-two" cx="328" cy="188" r="188"/>
+          <path class="art-cross" d="M530 49h16v16h16v16h-16v16h-16V81h-16V65h16z"/>
+          <g class="dashboard-float" filter="url(#panelGlow)">
+            <rect x="92" y="42" width="453" height="292" rx="28" fill="#031633" opacity=".48" transform="translate(0 10)"/>
+            <rect x="87" y="35" width="453" height="292" rx="28" fill="url(#dashFrame)" stroke="#d6eeff" stroke-opacity=".72" stroke-width="1.5"/>
+            <rect x="98" y="46" width="431" height="270" rx="20" fill="url(#dashScreen)"/>
+            <rect x="98" y="46" width="431" height="270" rx="20" fill="url(#dashGrid)"/>
+            <path d="M98 91h431" stroke="#8dc9ff" stroke-opacity=".17"/>
+            <circle cx="119" cy="68" r="4" fill="#ff789d"/><circle cx="133" cy="68" r="4" fill="#ffd36e"/><circle cx="147" cy="68" r="4" fill="#69e6c1"/>
+            <text x="166" y="72" class="svg-small">HOSxP ER · COMMAND CENTER</text>
+            <rect x="430" y="56" width="79" height="23" rx="11" class="live-chip-bg"/><circle class="live-chip-dot" cx="444" cy="67.5" r="3.5"/><text x="453" y="71" class="svg-chip">LIVE DEMO</text>
+            <rect x="111" y="103" width="63" height="196" rx="12" fill="#071d40" stroke="#8dc9ff" stroke-opacity=".11"/>
+            <rect x="126" y="119" width="31" height="31" rx="10" fill="#174c87"/><path d="M141 126v17m-8.5-8.5h17" stroke="#71e9ff" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="141" cy="174" r="9" fill="#193d70"/><path d="M137 174h8m-4-4v8" stroke="#83caff" stroke-width="1.5"/>
+            <circle cx="141" cy="205" r="9" fill="#193d70"/><path d="M136 207q5-10 10 0m-8-5a3 3 0 1 0 6 0" fill="none" stroke="#83caff" stroke-width="1.3"/>
+            <circle cx="141" cy="236" r="9" fill="#193d70"/><path d="M137 236h8m-4-4v8" stroke="#83caff" stroke-width="1.3"/>
+            <circle cx="141" cy="267" r="9" fill="#193d70"/><path d="M136 267h10m-8-3 8 6" stroke="#83caff" stroke-width="1.3"/>
+            <text x="190" y="113" class="svg-kicker">ภาพรวมผู้ป่วย</text>
+            <text x="190" y="137" class="svg-heading">ER dashboard</text>
+            <rect x="190" y="149" width="201" height="91" rx="13" fill="#09224a" stroke="#67baf7" stroke-opacity=".24"/>
+            <rect x="190" y="149" width="201" height="91" rx="13" fill="url(#dashGrid)"/>
+            <text x="203" y="169" class="svg-label">HEART RATE</text><text x="351" y="171" class="svg-value">72</text><text x="369" y="171" class="svg-unit">bpm</text>
+            <path class="ecg-line" d="M202 202h32l9-1 9-13 10 30 12-47 14 35 10-5 9 1 11-14 12 24 11-10h43"/>
+            <rect x="402" y="104" width="110" height="64" rx="12" fill="url(#glassCard)" stroke="#7ecbff" stroke-opacity=".23"/>
+            <text x="414" y="123" class="svg-label">OXYGEN</text><text x="414" y="151" class="svg-value">98</text><text x="444" y="151" class="svg-unit">%</text>
+            <circle class="oxygen-ring" cx="486" cy="137" r="15"/>
+            <path class="oxygen-progress" d="M486 122a15 15 0 1 1-12 6"/>
+            <rect x="402" y="177" width="110" height="63" rx="12" fill="url(#glassCard)" stroke="#7ecbff" stroke-opacity=".23"/>
+            <text x="414" y="196" class="svg-label">คิวรอประเมิน</text><text x="414" y="226" class="svg-value">03</text><rect x="452" y="211" width="42" height="17" rx="8" fill="#183f72"/><text x="460" y="223" class="svg-mini">ACTIVE</text>
+            <rect x="190" y="252" width="322" height="48" rx="12" fill="#0a2146" stroke="#7ecbff" stroke-opacity=".17"/>
+            <circle cx="210" cy="276" r="11" fill="#163e73"/><path d="M210 269v14m-5-9h10" stroke="#6ee4ff" stroke-width="1.7" stroke-linecap="round"/>
+            <text x="229" y="272" class="svg-row-title">ทีมดูแลพร้อมปฏิบัติงาน</text><text x="229" y="288" class="svg-row-sub">ER TEAM · 2 บทบาทหลัก</text>
+            <rect x="433" y="268" width="64" height="4" rx="2" fill="#244c79"/><rect class="data-bar" x="433" y="268" width="45" height="4" rx="2" fill="url(#dashBlue)"/>
+            <path class="scanline" d="M108 97h410"/>
+          </g>
+          <g class="float-chip chip-one"><rect x="18" y="115" width="130" height="48" rx="16"/><circle cx="42" cy="139" r="12"/><path d="M39 139h6m-3-3v6"/><text x="62" y="136">TRIAGE</text><text x="62" y="149" class="chip-sub">คัดแยกผู้ป่วย</text></g>
+          <g class="float-chip chip-two"><rect x="458" y="283" width="151" height="48" rx="16"/><circle cx="482" cy="307" r="12"/><path d="M482 300v14m-5-9h10"/><text x="502" y="304">CARE TEAM</text><text x="502" y="317" class="chip-sub">พร้อมดูแล</text></g>
+          <circle class="spark spark-a" cx="73" cy="225" r="4"/><circle class="spark spark-b" cx="571" cy="137" r="5"/><circle class="spark spark-c" cx="240" cy="20" r="3"/>
+        </svg>
+      </div>
+      <div class="hero-orb orb-one" aria-hidden="true"></div><div class="hero-orb orb-two" aria-hidden="true"></div>
+    </header>
+
+    <section class="home-sec" aria-labelledby="roleTitle">
+      <h2 id="roleTitle">คุณทำงานในบทบาทใด</h2>
+      <p>เลือกบทบาทเพื่อแสดงเฉพาะบทที่เกี่ยวข้อง ระบบจะจำค่าที่เลือกไว้ · <span class="home-count" id="homeCount"></span></p>
+      <div class="role-cards" id="roleCards" role="radiogroup" aria-labelledby="roleTitle"></div>
+    </section>
+
+    <section class="home-sec" id="patient-journey" aria-labelledby="jTitle">
+      <h2 id="jTitle">เส้นทางผู้ป่วยใน ER</h2>
+      <p>คลิกแต่ละขั้นเพื่อดูวิธีใช้งานในขั้นนั้น · เนื้อหาเป็นโครงเริ่มต้น รอรายละเอียดจากหน้างาน</p>
+      <div class="journey" id="journey"></div>
+    </section>
+
+    <div id="groups"></div>
+  </main>
+</div>
+
+<!-- ลำดับโหลด: data → core → หน้า -->
+<script src="data/roles.js"></script>
+<script src="data/manifest.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/home-page.js"></script>
+</body>
+</html>

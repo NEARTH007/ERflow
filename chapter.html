@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คู่มือการใช้งานระบบห้องฉุกเฉิน (ER)</title>
+<meta name="theme-color" content="#071a38">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/manual.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main id="main" tabindex="-1">
+    <header class="hero">
+      <canvas id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="crumb" id="crumb"></div>
+      <h1 id="pageTitle"></h1>
+      <p id="summary"></p>
+      <div class="actions">
+        <button class="pill-btn" type="button" id="heroPlay">▶ ดูคลิปสาธิต</button>
+        <button class="pill-btn" type="button" onclick="window.print()">🖨 พิมพ์</button>
+      </div>
+    </header>
+
+    <!-- ScenePlayer สร้างทุกอย่างข้างในให้เอง -->
+    <section id="player" aria-label="คลิปสาธิตแบบโต้ตอบ"></section>
+
+    <!-- เนื้อหาสร้างจาก sections ในไฟล์ data/chapters/{id}.js -->
+    <article id="article"></article>
+
+    <nav class="prev-next" id="prevNext" aria-label="บทก่อนหน้าและบทถัดไป"></nav>
+  </main>
+
+  <aside class="toc" aria-label="ในหน้านี้"><h4>ในหน้านี้</h4><div id="toc"></div></aside>
+</div>
+
+<dialog id="lightbox" aria-label="ภาพหน้าจอ">
+  <div class="lb-body">
+    <canvas id="lbCanvas"></canvas><img id="lbImg" alt="" hidden>
+    <div class="lb-cap"><strong class="grow" id="lbCap"></strong>
+      <button class="btn ghost" type="button" id="lbSeek">▶ ดูช่วงนี้ในคลิป</button>
+      <button class="btn" type="button" onclick="this.closest('dialog').close()">ปิด</button></div>
+  </div>
+</dialog>
+
+<script src="data/roles.js"></script>
+<script src="data/manifest.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/scene-player.js"></script>
+<script src="assets/js/chapter-page.js"></script>
+<!-- chapter-page.js จะโหลด data/chapters/{id}.js ให้เอง -->
+</body>
+</html>
