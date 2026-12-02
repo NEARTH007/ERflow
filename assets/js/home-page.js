@@ -32,7 +32,7 @@
   const nurseSubroles = M.ROLES.filter(r => r.parent === 'er_nurse');
   $('#roleCards').insertAdjacentHTML('afterend', `<div class="nurse-subroles" id="nurseSubroles" role="group" aria-label="บทบาทย่อยพยาบาล ER" hidden>
     <span class="nurse-subroles-label">เลือกหน้าที่พยาบาล</span>${nurseSubroles.map(r => `<button type="button" class="nurse-subrole" data-subrole="${r.id}" aria-pressed="false">
-      <div class="subrole-art subrole-art-${r.id}" aria-hidden="true">${r.id === 'er_nurse_triage' ? '<video class="subrole-portrait" src="assets/videos/roles/er_nurse_triage.mp4?v=20261201c" poster="assets/images/roles/er_nurse.png" muted loop autoplay playsinline preload="metadata"></video>' : '<video class="subrole-portrait" src="assets/videos/roles/er_nurse_screening.mp4?v=20261201d" poster="assets/images/roles/lab_staff.png" muted loop autoplay playsinline preload="metadata"></video>'}<span class="subrole-art-glow"></span>${r.id === 'er_nurse_triage' ? '<span class="subrole-levels"><i></i><i></i><i></i><i></i><i></i></span><span class="subrole-art-label">TRIAGE</span>' : '<span class="subrole-monitor"><i></i><i></i><i></i></span><span class="subrole-art-label">SCREENING</span>'}</div>
+      <div class="subrole-art subrole-art-${r.id}" aria-hidden="true">${r.id === 'er_nurse_triage' ? '<video class="subrole-portrait" src="assets/videos/roles/er_nurse_triage.mp4?v=20261201c" poster="assets/images/roles/er_nurse.png" muted loop autoplay playsinline preload="metadata"></video>' : '<video class="subrole-portrait" src="assets/videos/roles/er_nurse_screening-tablet.mp4?v=20261202a" poster="assets/images/roles/er_nurse_screening-tablet.jpg" muted loop autoplay playsinline preload="metadata"></video>'}<span class="subrole-art-glow"></span>${r.id === 'er_nurse_triage' ? '<span class="subrole-levels"><i></i><i></i><i></i><i></i><i></i></span><span class="subrole-art-label">TRIAGE</span>' : '<span class="subrole-monitor"><i></i><i></i><i></i></span><span class="subrole-art-label">SCREENING</span>'}</div>
       <div class="subrole-copy"><span class="subrole-kicker">${r.id === 'er_nurse_triage' ? 'ASSESS · PRIORITIZE' : 'CHECK · RECORD'}</span><strong>${esc(r.name)}</strong><small>${esc(r.hint || '')}</small></div><b class="subrole-arrow" aria-hidden="true">↗</b></button>`).join('')}
   </div>`);
   const syncRoleVideos = role => {
@@ -48,7 +48,7 @@
     const nurseRole = role === 'er_nurse' || Role.parent(role) === 'er_nurse';
     panel.hidden = !nurseRole;
     $$('[data-subrole]', panel).forEach(button => button.setAttribute('aria-pressed', String(button.dataset.subrole === role)));
-    $$('.subrole-portrait', panel).forEach(video => {
+    $$('video.subrole-portrait', panel).forEach(video => {
       if (nurseRole) video.play().catch(() => {});
       else { video.pause(); try { video.currentTime = 0; } catch {} }
     });
@@ -66,14 +66,14 @@
   $('#journey').innerHTML = M.JOURNEY.map((j, k) => {
     const c = chapterById(j.chapter);
     return `<a class="flow-card" href="${chapterUrl(j.chapter)}" data-roles="${c ? c.roles.join(' ') : 'all'}" style="--step:${k}">
-      <span class="journey-symbol" aria-hidden="true"><img class="journey-image" src="assets/images/journey/er-step-${String(k + 1).padStart(2, '0')}.jpg" alt="" loading="lazy"></span><span class="n">${String(k + 1).padStart(2, '0')}</span><span class="flow-copy"><strong>${esc(j.title)}</strong><small>${esc(j.desc)}</small><em class="flow-action">ดูวิธีใช้งาน</em></span><span class="flow-arrow" aria-hidden="true">↗</span></a>`;
+      <span class="journey-symbol" aria-hidden="true"><img class="journey-image" src="assets/images/journey/er-step-${String(k + 1).padStart(2, '0')}.jpg" alt="" loading="lazy"></span><span class="n">${String(k + 1).padStart(2, '0')}</span><span class="flow-copy"><strong>${esc(j.title)}</strong><small>${esc(j.desc)}</small><em class="flow-action">ดูวิธีใช้งาน</em></span></a>`;
   }).join('');
 
   /* ---------- การ์ดบทแยกหมวด ---------- */
-  $('#groups').innerHTML = M.GROUPS.map(g => {
+  $('#groups').innerHTML = M.GROUPS.map((g, groupIndex) => {
     const items = M.CHAPTERS.filter(c => c.group === g.id);
     if (!items.length) return '';
-    return `<section class="group" data-group="${g.id}"><h2>${esc(g.title)}</h2><div class="cards">${items.map(c => `
+    return `<section class="group" data-group="${g.id}"><div class="group-heading"><span class="group-index" aria-hidden="true">${String(groupIndex + 1).padStart(2, '0')}</span><h2>${esc(g.title)}</h2><span class="group-count">${items.length} บท</span></div><div class="cards">${items.map(c => `
       <a class="ch-card" href="${chapterUrl(c.id)}" data-roles="${c.roles.join(' ')}">
         <span class="num">บทที่ ${c.num}</span>${c.hasClip ? '<span class="clip-badge">▶ มีคลิป</span>' : ''}
         <strong>${esc(c.title)}</strong><small>${esc(c.summary)}</small></a>`).join('')}</div></section>`;
@@ -87,7 +87,12 @@
     syncNurseSubroles(role);
     let shown = 0;
     $$('.ch-card').forEach(a => { const roles = a.dataset.roles.split(' '), ok = Role.match(roles, role); a.hidden = !ok; if (ok) shown++; a.classList.toggle('for-you', Role.mine(roles, role)); });
-    $$('.group').forEach(g => g.hidden = !$$('.ch-card', g).some(a => !a.hidden));
+    $$('.group').forEach(g => {
+      const visible = $$('.ch-card', g).filter(a => !a.hidden).length;
+      g.hidden = visible === 0;
+      const count = $('.group-count', g);
+      if (count) count.textContent = `${visible} บท`;
+    });
     $$('.flow-card').forEach(a => {
       const match = Role.match(a.dataset.roles.split(' '), role);
       a.classList.toggle('dim', !match);

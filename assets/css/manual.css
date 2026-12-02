@@ -632,3 +632,42 @@ body{background:linear-gradient(135deg,#f3f8fd 0%,#edf5fb 52%,#f5f9fd 100%)}
 .journey-image{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:inherit;filter:saturate(1.03) contrast(1.02)}
 @media(max-width:720px){.journey-symbol{height:94px}}
 @media(max-width:400px){.journey-symbol{grid-column:1;grid-row:1;height:100px}}
+
+/* Lower home sections: clear chapter-group hierarchy and balanced card rows. */
+.group{margin-top:34px}
+.group-heading{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.group-heading h2{margin:0;font-size:clamp(18px,2vw,21px);line-height:1.35;letter-spacing:-.2px;color:#123967}
+.group-heading h2::after{content:"";display:block;width:28px;height:2px;margin-left:2px;border-radius:2px;background:linear-gradient(90deg,#1683c7,#53d0e7)}
+.group-index{display:grid;place-items:center;flex:none;width:32px;height:32px;border:1px solid #cce4f5;border-radius:10px;background:linear-gradient(145deg,#fff,#eaf6ff);color:#2381bd;font:800 11px/1 system-ui,sans-serif;box-shadow:0 4px 10px rgba(23,95,147,.06)}
+.group-count{margin-left:auto;padding:3px 9px;border:1px solid #d9eafa;border-radius:999px;background:rgba(255,255,255,.68);color:#5c7897;font-size:11px;font-weight:700;white-space:nowrap}
+.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:13px}
+.ch-card{min-height:124px;isolation:isolate;overflow:hidden;border-radius:17px;padding:15px 17px;background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(246,251,255,.94));box-shadow:0 7px 20px rgba(17,64,112,.045)}
+.ch-card::before{content:"";position:absolute;z-index:-1;right:-24px;top:-40px;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 35% 70%,rgba(67,184,226,.12),rgba(113,193,235,.05) 54%,transparent 72%);pointer-events:none}
+.ch-card .num{display:inline-flex;align-self:flex-start;align-items:center;min-height:22px;padding:2px 8px;border:1px solid #dcecf8;border-radius:999px;background:#f2f9ff;font-size:10px;letter-spacing:.02em}
+.ch-card strong{position:relative;margin:8px 0 3px;font-size:15px;line-height:1.45}
+.ch-card small{position:relative;max-width:54ch;line-height:1.55}
+.ch-card:hover{transform:translateY(-3px);background:linear-gradient(145deg,#fff,#f0f9ff);box-shadow:0 13px 25px rgba(19,81,142,.10)}
+.ch-card.for-you::after{top:auto;right:12px;bottom:12px}
+@media(max-width:600px){.group{margin-top:27px}.group-heading{gap:8px}.group-index{width:29px;height:29px}.cards{grid-template-columns:1fr;gap:10px}.ch-card{min-height:112px;padding:13px 14px}}
+@media(prefers-reduced-motion:reduce){.ch-card{transition:none}}
+.flow-card{grid-template-columns:minmax(0,1fr);}
+.flow-copy{grid-column:1;}
+.flow-arrow{display:none!important}
+.flow-action{margin-top:8px}
+@media(max-width:400px){.flow-card{grid-template-columns:minmax(0,1fr)}.flow-copy{grid-column:1}}
+.subrole-art-er_nurse_screening video.subrole-portrait,.subrole-art-er_nurse_screening img.subrole-portrait{object-fit:cover!important;object-position:center 45%!important;animation:none!important;transform:none!important;filter:none}
+/* Let the screening scene fill its whole role card instead of sitting in a small thumbnail. */
+.nurse-subrole{position:relative;display:block;flex:1 1 340px;min-height:184px;padding:0!important;overflow:hidden;border-radius:18px}
+.nurse-subrole>.subrole-art{position:absolute!important;inset:0!important;z-index:0;display:block!important;width:100%!important;height:100%!important;flex:none!important;overflow:hidden;border:0!important;border-radius:inherit!important;box-shadow:none!important}
+.subrole-art-er_nurse_screening{background:radial-gradient(ellipse at 50% 42%,#d9f3f1 0%,#ccebea 58%,#b9e0e5 100%)!important}
+.subrole-art-er_nurse_screening video.subrole-portrait{inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
+.nurse-subrole>.subrole-copy{position:absolute;z-index:2;right:12px;bottom:11px;left:12px;display:flex!important;width:auto!important;padding:9px 11px;border:1px solid rgba(255,255,255,.24);border-radius:12px;background:linear-gradient(100deg,rgba(8,37,64,.84),rgba(10,56,83,.62));color:#fff;box-shadow:0 6px 18px rgba(7,36,61,.16);backdrop-filter:blur(8px)}
+.subrole-copy .subrole-kicker{color:#8ce8ef}
+.subrole-copy strong{color:#fff;font-size:15px}
+.subrole-copy small{color:rgba(255,255,255,.82);font-size:11px}
+.nurse-subrole[data-subrole="er_nurse_screening"] .subrole-kicker{font-size:8px}
+.nurse-subrole[data-subrole="er_nurse_screening"] .subrole-copy strong{font-size:13px}
+.nurse-subrole[data-subrole="er_nurse_screening"] .subrole-copy small{font-size:10px}
+.nurse-subrole>.subrole-arrow{position:absolute;z-index:3;top:10px;right:10px;display:grid!important;place-items:center;width:28px;height:28px;border:1px solid rgba(255,255,255,.38);border-radius:50%;background:rgba(8,42,68,.48);color:#fff!important;backdrop-filter:blur(6px)}
+.subrole-art-label{top:10px;bottom:auto}
+@media(max-width:520px){.nurse-subrole{min-height:165px;flex-basis:100%}.nurse-subrole>.subrole-copy{right:9px;bottom:9px;left:9px}.subrole-art-er_nurse_screening video.subrole-portrait{object-position:center!important}}
