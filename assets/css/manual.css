@@ -1181,3 +1181,11 @@ body{background:linear-gradient(135deg,#f3f8fd 0%,#edf5fb 52%,#f5f9fd 100%)}
 .tp-cursor.click{animation:tpPress .45s ease}
 @keyframes tpPress{40%{scale:.7;background:rgba(85,220,255,.7)}}
 .tp-cursor::after{left:-11px;top:-11px;width:52px;height:52px;border-color:rgba(255,255,255,.9)}
+
+/* จอกลาง (iPad / หน้าต่างแคบ): ให้ตัวหนังสืออ่านชัด ไม่ให้แอปพื้นหลังและแจ้งเตือนทับ */
+@media(min-width:821px) and (max-width:1100px){
+  .hx-3d{left:58%;right:-40%}
+  .hx-stage::before{background:linear-gradient(90deg,#173f8f 0%,rgba(23,63,143,.97) 50%,rgba(30,90,180,.6) 70%,rgba(40,120,210,.15) 100%)}
+  .fx-toast{display:none}
+  .hx .hx-copy>p{max-width:420px}
+}
