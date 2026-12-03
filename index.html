@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/manual.css?v=20261203a">
+<link rel="stylesheet" href="assets/css/manual.css?v=20261203b">
 </head>
 <body>
 <div class="layout home">
@@ -21,7 +21,7 @@
         <h1>คู่มือการใช้งาน<br><span>ระบบห้องฉุกเฉิน <b class="er-mark">ER</b></span></h1>
         <p>ทุกขั้นตอนสำคัญ รวมไว้ในที่เดียว — ค้นหา เลือกบทบาท และตามเส้นทางผู้ป่วยได้อย่างมั่นใจ</p>
         <div class="hero-stats" aria-label="ภาพรวมคู่มือ">
-          <div><strong>3</strong><span>โซนงาน</span></div><i></i><div><strong>7</strong><span>ขั้นตอน</span></div><i></i><div><strong id="statChapters">18</strong><span>บทคู่มือ</span></div>
+          <div><strong>7</strong><span>ขั้นตอน</span></div><i></i><div><strong>2</strong><span>บทบาทหลัก</span></div><i></i><div><strong id="statChapters">18</strong><span>บทคู่มือ</span></div>
         </div>
         <a class="hero-cta" href="#patient-journey">เริ่มดูเส้นทางผู้ป่วย <span aria-hidden="true">↗</span></a>
       </div>
@@ -51,16 +51,7 @@
 
     <section class="home-sec" id="patient-journey" aria-labelledby="jTitle">
       <h2 id="jTitle">เส้นทางผู้ป่วยใน ER</h2>
-      <p>เลือกโซนบนแผนที่ แล้วกดขั้นตอนที่ต้องการดูวิธีใช้งาน</p>
-      <div class="flow-map" id="flowMap">
-        <figure class="flow-map-art">
-          <img src="assets/images/journey/er-flow-map.jpg" alt="แผนภาพ 3 โซนของงานห้องฉุกเฉิน: คัดกรอง ตรวจรักษา และหลังการตรวจ" width="1300" height="1399" loading="lazy">
-          <button class="map-pin" data-phase="1" style="--x:63%;--y:24%" aria-label="โซน 1 คัดกรอง"><span>1</span></button>
-          <button class="map-pin" data-phase="2" style="--x:33%;--y:47%" aria-label="โซน 2 ตรวจรักษา"><span>2</span></button>
-          <button class="map-pin" data-phase="3" style="--x:66%;--y:81%" aria-label="โซน 3 หลังการตรวจ"><span>3</span></button>
-        </figure>
-        <ol class="flow-phases" id="flowPhases"></ol>
-      </div>
+      <p>คลิกแต่ละขั้นเพื่อดูวิธีใช้งานในขั้นนั้น</p>
       <div class="journey" id="journey"></div>
     </section>
 
@@ -69,9 +60,9 @@
 </div>
 
 <!-- ลำดับโหลด: data → core → หน้า -->
-<script src="data/roles.js?v=20261203a"></script>
-<script src="data/manifest.js?v=20261203a"></script>
-<script src="assets/js/core.js?v=20261203a"></script>
-<script src="assets/js/home-page.js?v=20261203a"></script>
+<script src="data/roles.js?v=20261203b"></script>
+<script src="data/manifest.js?v=20261203b"></script>
+<script src="assets/js/core.js?v=20261203b"></script>
+<script src="assets/js/home-page.js?v=20261203b"></script>
 </body>
 </html>

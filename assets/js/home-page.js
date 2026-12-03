@@ -84,20 +84,6 @@
       <span class="journey-symbol" aria-hidden="true"><img class="journey-image" src="${image}" alt="" loading="lazy"></span><span class="n">${String(k + 1).padStart(2, '0')}</span><span class="flow-copy"><strong>${esc(j.title)}</strong><small>${esc(j.desc)}</small><em class="flow-action">ดูวิธีใช้งาน</em></span></a>`;
   }).join('');
 
-  /* ---------- แผนที่ 3 โซน ---------- */
-  $('#flowPhases').innerHTML = (M.PHASES || []).map(p => {
-    const steps = M.JOURNEY.map((j, k) => ({ ...j, k })).filter(j => j.phase === p.id);
-    return `<li class="phase" data-phase="${p.id}"><button class="phase-head" type="button" data-phase="${p.id}"><span class="phase-num">${p.id}</span><span><em>${p.en}</em><strong>${esc(p.title)}</strong><small>${esc(p.desc)}</small></span></button>
-      <div class="phase-steps">${steps.map(j => `<a href="${chapterUrl(j.chapter)}"><b>${String(j.k + 1).padStart(2, '0')}</b>${esc(j.title)}<i aria-hidden="true">↗</i></a>`).join('')}</div></li>`;
-  }).join('');
-  const setPhase = id => {
-    $$('#flowMap [data-phase]').forEach(el => el.classList.toggle('is-on', el.dataset.phase === String(id)));
-    $$('#journey .flow-card').forEach(el => el.classList.toggle('is-off', el.dataset.phase !== String(id)));
-  };
-  $$('#flowMap button[data-phase]').forEach(b => {
-    ['mouseenter', 'focus', 'click'].forEach(ev => b.addEventListener(ev, () => setPhase(b.dataset.phase)));
-  });
-  setPhase(1);
   const sc = $('#statChapters'); if (sc) sc.textContent = M.CHAPTERS.length;
 
   /* ---------- การ์ดบทแยกหมวด ---------- */
