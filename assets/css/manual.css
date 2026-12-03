@@ -1175,3 +1175,9 @@ body{background:linear-gradient(135deg,#f3f8fd 0%,#edf5fb 52%,#f5f9fd 100%)}
 @media(prefers-reduced-motion:reduce){.tp-cursor{display:none}}
 @media(min-width:821px){.fx-toast{top:auto;bottom:auto;top:150px;right:22%;left:auto}}
 @media(min-width:821px){.fx-toast{right:34%;top:120px}}
+
+/* จุดนิ้วแตะ (แทนลูกศรเมาส์) */
+.tp-cursor{width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid rgba(255,255,255,.95);box-shadow:0 0 0 6px rgba(85,220,255,.25),0 6px 14px rgba(0,0,0,.25);filter:none;transition:transform .9s cubic-bezier(.45,.05,.25,1),scale .15s}
+.tp-cursor.click{animation:tpPress .45s ease}
+@keyframes tpPress{40%{scale:.7;background:rgba(85,220,255,.7)}}
+.tp-cursor::after{left:-11px;top:-11px;width:52px;height:52px;border-color:rgba(255,255,255,.9)}
