@@ -1097,3 +1097,39 @@ body{background:linear-gradient(135deg,#f3f8fd 0%,#edf5fb 52%,#f5f9fd 100%)}
 @media(max-width:820px){.hx-legend,.hx-legend[class]{display:none}.fx-toast{top:-26px}}
 @media(min-width:821px){.hx-3d{top:70px}.fx-toast{top:-14px;left:40px}}
 .hx-legend,.hx-legend[class]{z-index:8;background:rgba(15,35,70,.72);border-color:transparent;color:#fff}
+
+/* =================== HERO v9: แอปจำลองเป็นพื้นหลัง + แสงไล่สีเคลื่อนไหว =================== */
+.hx,.hx[class]{display:block;position:relative;height:340px;padding:0 40px;overflow:hidden;isolation:isolate}
+.hx-copy,.hx-copy[class]{position:relative;z-index:3;display:flex;flex-direction:column;justify-content:center;height:100%;max-width:520px}
+.hx-stage,.hx-stage[class]{position:absolute;inset:0;z-index:0;height:auto;margin:0;padding:0;perspective:1600px}
+.hx-3d{position:absolute;left:34%;right:-14%;top:-40px;transform:rotateX(14deg) rotateY(-14deg) rotateZ(-4deg) scale(1.05);transform-origin:50% 0;animation:bgPan 26s ease-in-out infinite alternate}
+@keyframes bgPan{0%{translate:0 0}50%{translate:-50px -70px}100%{translate:-20px -150px}}
+.tab-frame,.tab-frame[class]{filter:saturate(.9)}
+/* เลเยอร์ไล่สีทับพื้นหลัง */
+.hx-stage::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,#173f8f 0%,rgba(23,63,143,.96) 30%,rgba(30,90,180,.72) 48%,rgba(40,120,210,.25) 72%,rgba(60,150,230,.05) 100%)}
+.hx-stage::after,.hx-stage[class]::after{content:"";display:block;position:absolute;inset:-40%;z-index:3;pointer-events:none;background:conic-gradient(from 0deg at 50% 50%,rgba(120,220,255,0) 0deg,rgba(120,220,255,.22) 60deg,rgba(150,120,255,.16) 120deg,rgba(80,240,210,.18) 200deg,rgba(120,220,255,0) 300deg);mix-blend-mode:screen;filter:blur(40px);animation:bgSpin 18s linear infinite}
+@keyframes bgSpin{to{transform:rotate(360deg)}}
+.hx-bg{z-index:1}
+.hx-bg::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-30%;z-index:4;background:linear-gradient(100deg,transparent,rgba(255,255,255,.14),transparent);animation:bgSweep 7s ease-in-out infinite}
+@keyframes bgSweep{0%,60%{left:-30%}100%{left:110%}}
+.fx-toast{position:absolute;z-index:5;top:auto;bottom:26px;left:auto;right:28px}
+.hx-legend,.hx-legend[class]{z-index:6}
+.hx h1,.hx h1[class]{font-size:clamp(30px,3.3vw,44px);margin:12px 0 6px}
+.hx h1 em{background-image:linear-gradient(90deg,#9fe6ff,#7ff0e0 60%,#c3b5ff)}
+@media(max-width:820px){
+  .hx,.hx[class]{height:auto;padding:26px 16px 28px}
+  .hx-copy,.hx-copy[class]{height:auto;max-width:none}
+  .hx-3d{left:10%;right:-40%;top:40px}
+  .hx-stage::before{background:linear-gradient(180deg,rgba(23,63,143,.95) 0%,rgba(23,63,143,.86) 60%,rgba(30,90,180,.6) 100%)}
+  .fx-toast{display:none}
+}
+@media(prefers-reduced-motion:reduce){.hx-3d,.hx-stage::after,.hx-bg::after{animation:none!important}}
+.hx,.hx[class]{text-align:left}
+.hx-copy,.hx-copy[class]{align-items:flex-start;margin:0}
+.hx-search{width:100%;max-width:470px}
+.hx-quick{justify-content:flex-start}
+.hx-stage::before{background:linear-gradient(90deg,#173f8f 0%,rgba(23,63,143,.95) 32%,rgba(28,84,170,.7) 50%,rgba(34,110,200,.38) 72%,rgba(40,130,215,.22) 100%)}
+@media(max-width:820px){.hx-kicker{align-self:flex-start}}
+.hx .hx-search{margin:0}
+.hx .hx-copy>p{margin-left:0}
+.hx .hx-search,.hx .hx-quick,.hx .hx-copy>p,.hx h1{align-self:flex-start}
