@@ -1046,3 +1046,54 @@ body{background:linear-gradient(135deg,#f3f8fd 0%,#edf5fb 52%,#f5f9fd 100%)}
 .hx-stage::after{background:linear-gradient(rgba(35,125,205,0),#2384cc 88%)}
 .tab-frame,.tab-frame[class]{box-shadow:0 0 0 9px #0f2346,0 0 0 10px rgba(255,255,255,.25),0 26px 50px rgba(8,30,80,.35)}
 .hx-legend,.hx-legend[class]{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25);color:#e2f2ff}
+
+/* =================== ชุดสีเดียวทั้งเว็บ =================== */
+:root{
+  --brand-1:#1a4c9c; --brand-2:#2267c2; --brand-3:#3d95d8;
+  --brand-grad:linear-gradient(120deg,var(--brand-1) 0%,var(--brand-2) 48%,var(--brand-3) 100%);
+  --brand-glow:radial-gradient(600px 300px at 88% 0,rgba(150,215,255,.32),transparent 65%);
+  --brand-shadow:0 18px 40px rgba(26,76,156,.16);
+}
+/* หัวเว็บหน้าแรก: นุ่มลง ให้เข้ากับพื้นฟ้าอ่อนด้านล่าง */
+.hx,.hx[class]{background:var(--brand-grad);box-shadow:var(--brand-shadow)}
+.hx-bg{background:var(--brand-glow)}
+.hx-blob{opacity:.18!important}
+.hx-stage::after{background:linear-gradient(rgba(45,125,205,0),#2f80cc 90%)}
+/* หัวหน้าบท: ใช้ชุดสีเดียวกัน */
+.layout:not(.home) .hero{background:var(--brand-glow),var(--brand-grad);box-shadow:var(--brand-shadow)}
+.layout:not(.home) .hero canvas{opacity:.35}
+/* ป้ายสถานะบท: เป็นเม็ดเล็ก ไม่ยืดเต็มการ์ด */
+.ch-card .status-badge{justify-self:start;align-self:start;width:max-content;max-width:max-content;margin:0 0 2px;grid-column:1}
+.ch-card .num{width:max-content}
+
+/* =================== HERO v8: แบนเนอร์เตี้ย ซ้ายข้อความ ขวาแท็บเล็ตโผล่ =================== */
+.hx,.hx[class]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:20px;height:340px;padding:0 0 0 40px;text-align:left;overflow:hidden}
+.hx-copy,.hx-copy[class]{display:block;max-width:none;margin:0;position:relative;z-index:2}
+.hx-kicker{font-size:11px;padding:4px 10px 4px 8px}
+.hx h1,.hx h1[class]{margin:12px 0 6px;font-size:clamp(28px,2.9vw,38px);line-height:1.15}
+.hx h1 span,.hx h1 em{white-space:nowrap}
+.hx-copy>p{margin:0 0 16px;max-width:430px;font-size:14px}
+.hx-search{max-width:430px;margin:0;padding:11px 12px 11px 14px}
+.hx-search-txt{font-size:14px}
+.hx-quick{justify-content:flex-start;margin-top:10px}
+.hx-quick a{font-size:12px;padding:3px 10px}
+.hx-stage,.hx-stage[class]{align-self:stretch;height:auto;max-width:none;margin:0;padding:0;position:relative;perspective:1400px}
+.hx-stage::after{display:none}
+.hx-3d{position:absolute;left:0;right:-60px;top:46px;transform:rotateX(calc((1 - var(--p)) * 10deg)) rotateY(calc(-8deg + var(--mx) * 3deg)) rotateZ(-2deg);transform-origin:0 0}
+.fx-btn{display:none}
+.fx-toast{top:-30px;right:auto;left:24px;padding:7px 12px 7px 7px}
+.fx-toast b{font-size:12px}
+.hx-legend,.hx-legend[class]{left:auto;right:14px;bottom:10px;transform:none;font-size:10px;padding:3px 9px}
+@media(max-width:1180px){.hx,.hx[class]{grid-template-columns:1fr 1fr;padding-left:28px}.hx-3d{right:-120px}}
+@media(max-width:820px){
+  .hx,.hx[class]{display:block;height:auto;padding:24px 16px 0}
+  .hx h1 span,.hx h1 em{white-space:normal}
+  .hx-copy>p,.hx-search{max-width:none}
+  .hx-stage,.hx-stage[class]{height:190px;margin-top:22px;overflow:hidden}
+  .hx-3d{left:4%;right:-25%;top:36px;transform:rotateZ(-2deg)}
+  .fx-toast{top:-30px;left:4px}
+}
+.fx-toast{top:-22px}
+@media(max-width:820px){.hx-legend,.hx-legend[class]{display:none}.fx-toast{top:-26px}}
+@media(min-width:821px){.hx-3d{top:70px}.fx-toast{top:-14px;left:40px}}
+.hx-legend,.hx-legend[class]{z-index:8;background:rgba(15,35,70,.72);border-color:transparent;color:#fff}
