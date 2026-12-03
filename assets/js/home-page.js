@@ -32,7 +32,7 @@
   const nurseSubroles = M.ROLES.filter(r => r.parent === 'er_nurse');
   $('#roleCards').insertAdjacentHTML('afterend', `<div class="nurse-subroles" id="nurseSubroles" role="group" aria-label="บทบาทย่อยพยาบาล ER" hidden>
     <span class="nurse-subroles-label">เลือกหน้าที่พยาบาล</span>${nurseSubroles.map(r => `<button type="button" class="nurse-subrole" data-subrole="${r.id}" aria-pressed="false">
-      <div class="subrole-art subrole-art-${r.id}" aria-hidden="true">${r.id === 'er_nurse_triage' ? '<video class="subrole-portrait" src="assets/videos/roles/er_nurse_triage.mp4?v=20261202b" poster="assets/images/roles/er_nurse_triage.jpg" muted loop autoplay playsinline preload="metadata"></video>' : '<video class="subrole-portrait" src="assets/videos/roles/er_nurse_screening-tablet.mp4?v=20261202a" poster="assets/images/roles/er_nurse_screening-tablet.jpg" muted loop autoplay playsinline preload="metadata"></video>'}<span class="subrole-art-glow"></span>${r.id === 'er_nurse_triage' ? '<span class="subrole-levels"><i></i><i></i><i></i><i></i><i></i></span><span class="subrole-art-label">TRIAGE</span>' : '<span class="subrole-monitor"><i></i><i></i><i></i></span><span class="subrole-art-label">SCREENING</span>'}</div>
+      <div class="subrole-art subrole-art-${r.id}" aria-hidden="true">${r.id === 'er_nurse_triage' ? '<video class="subrole-portrait" src="assets/videos/roles/er_nurse_triage.mp4?v=20261202e" poster="assets/images/roles/er_nurse_triage.jpg?v=20261202e" muted loop autoplay playsinline preload="metadata"></video>' : '<video class="subrole-portrait" src="assets/videos/roles/er_nurse_screening.mp4?v=20261202d" poster="assets/images/roles/er_nurse_screening.jpg?v=20261202d" muted loop autoplay playsinline preload="metadata"></video>'}<span class="subrole-art-glow"></span>${r.id === 'er_nurse_triage' ? '<span class="subrole-levels"><i></i><i></i><i></i><i></i><i></i></span><span class="subrole-art-label">TRIAGE</span>' : '<span class="subrole-monitor"><i></i><i></i><i></i></span><span class="subrole-art-label">SCREENING</span>'}</div>
       <div class="subrole-copy"><span class="subrole-kicker">${r.id === 'er_nurse_triage' ? 'ASSESS · PRIORITIZE' : 'CHECK · RECORD'}</span><strong>${esc(r.name)}</strong><small>${esc(r.hint || '')}</small></div><b class="subrole-arrow" aria-hidden="true">↗</b></button>`).join('')}
   </div>`);
   const syncRoleVideos = role => {
@@ -65,8 +65,23 @@
   /* ---------- แผนภาพเส้นทาง ---------- */
   $('#journey').innerHTML = M.JOURNEY.map((j, k) => {
     const c = chapterById(j.chapter);
+    const image = j.chapter === 'patient-arrival'
+      ? 'assets/images/journey/patient-arrival.png'
+      : j.chapter === 'triage'
+        ? 'assets/images/journey/triage-patient.png'
+        : j.chapter === 'nurse-assessment'
+          ? 'assets/images/journey/patient-assessment.png'
+          : j.chapter === 'er-workbench'
+            ? 'assets/images/journey/er-workbench.png'
+            : j.chapter === 'orders'
+              ? 'assets/images/journey/er-treatment.png'
+              : j.chapter === 'reevaluation'
+                ? 'assets/images/journey/patient-reevaluation.png'
+                : j.chapter === 'discharge'
+                  ? 'assets/images/journey/care-summary.png'
+                  : `assets/images/journey/er-step-${String(k + 1).padStart(2, '0')}-photo.jpg?v=20261202c`;
     return `<a class="flow-card" href="${chapterUrl(j.chapter)}" data-roles="${c ? c.roles.join(' ') : 'all'}" style="--step:${k}">
-      <span class="journey-symbol" aria-hidden="true"><img class="journey-image" src="assets/images/journey/er-step-${String(k + 1).padStart(2, '0')}.jpg" alt="" loading="lazy"></span><span class="n">${String(k + 1).padStart(2, '0')}</span><span class="flow-copy"><strong>${esc(j.title)}</strong><small>${esc(j.desc)}</small><em class="flow-action">ดูวิธีใช้งาน</em></span></a>`;
+      <span class="journey-symbol" aria-hidden="true"><img class="journey-image" src="${image}" alt="" loading="lazy"></span><span class="n">${String(k + 1).padStart(2, '0')}</span><span class="flow-copy"><strong>${esc(j.title)}</strong><small>${esc(j.desc)}</small><em class="flow-action">ดูวิธีใช้งาน</em></span></a>`;
   }).join('');
 
   /* ---------- การ์ดบทแยกหมวด ---------- */

@@ -259,9 +259,9 @@ body{background:radial-gradient(ellipse at 83% 8%,#e4f2ff 0,transparent 34%),var
 .hero .crumb,.hero h1,.hero p,.hero .actions{z-index:2}
 .home-hero{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:24px;align-items:center;height:410px;min-height:0;padding-top:28px;padding-bottom:28px;margin-bottom:30px}
 .hero.home-hero > .hero-art,.hero.home-hero > .hero-orb{position:absolute}
-.hero-copy{position:relative;isolation:isolate;overflow:hidden;z-index:2;width:100%;max-width:none;padding:22px 24px;border:1px solid rgba(175,224,255,.2);border-radius:24px;background:linear-gradient(140deg,rgba(255,255,255,.105),rgba(255,255,255,.035));box-shadow:inset 0 1px rgba(255,255,255,.12),0 16px 38px rgba(0,12,36,.14);backdrop-filter:blur(8px)}
+.hero-copy{position:relative;isolation:isolate;overflow:visible;z-index:2;width:100%;max-width:none;padding:22px 24px;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none}
 .hero-copy::before{content:"";position:absolute;z-index:-1;width:270px;height:220px;right:-160px;top:-125px;border-radius:50%;background:rgba(49,178,255,.3);filter:blur(32px);animation:copyGlow 6s ease-in-out infinite alternate}
-.hero-copy::after{content:"";position:absolute;left:24px;right:24px;top:0;height:1px;background:linear-gradient(90deg,transparent,#8be9ff,transparent);opacity:.75}
+.hero-copy::after{display:none}
 .hero .crumb{display:flex;align-items:center;gap:9px;letter-spacing:1.1px;font-size:11px;font-weight:700;color:#bde9ff}
 .live-dot{width:8px;height:8px;border-radius:50%;background:#5df1c4;box-shadow:0 0 0 5px rgba(93,241,196,.14);animation:livePulse 1.8s ease-in-out infinite}
 .home-hero h1{max-width:100%;font-size:clamp(31px,3.2vw,40px);line-height:1.23;margin:13px 0 11px;letter-spacing:-.55px;overflow-wrap:break-word}
@@ -277,45 +277,20 @@ body{background:radial-gradient(ellipse at 83% 8%,#e4f2ff 0,transparent 34%),var
 .hero-cta span{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#0e5ea7;color:white;transition:transform .2s}
 .hero-cta:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(64,191,255,.3)}
 .hero-cta:hover span{transform:rotate(45deg)}
-.hero-art{position:absolute;z-index:1;right:22px;top:22px;width:51%;height:calc(100% - 44px);display:grid;place-items:center;pointer-events:none;border:1px solid rgba(161,220,255,.26);border-radius:26px;background:radial-gradient(ellipse at 54% 45%,rgba(81,207,248,.3),transparent 55%),linear-gradient(145deg,rgba(4,29,69,.4),rgba(32,139,204,.25));box-shadow:inset 0 1px rgba(255,255,255,.15),0 18px 42px rgba(0,16,45,.16);overflow:hidden}
-.hero-art::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 48%,rgba(94,207,255,.09) 49%,transparent 50%),linear-gradient(0deg,transparent 49.7%,rgba(144,226,255,.08) 50%,transparent 50.3%);background-size:auto,100% 100%;opacity:.8;pointer-events:none}
+.hero-art{position:absolute;z-index:1;right:0;top:0;width:100%;height:100%;display:grid;place-items:center;pointer-events:none;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:hidden}
+.hero-art::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 76% 45%,rgba(62,202,255,.2),transparent 42%),radial-gradient(ellipse at 20% 5%,rgba(79,152,255,.12),transparent 46%);pointer-events:none}
 .hero-art::after{content:"";position:absolute;inset:-100% -30%;background:linear-gradient(115deg,transparent 42%,rgba(169,240,255,.08) 49%,transparent 56%);animation:artSweep 8s ease-in-out infinite;pointer-events:none}
-.hero-illustration{position:relative;z-index:1;width:min(100%,620px);height:auto;overflow:visible;filter:drop-shadow(0 24px 35px rgba(0,10,32,.22))}
-.dashboard-float{transform-box:fill-box;transform-origin:center;animation:monitorFloat 5.4s ease-in-out infinite}
-.radar-ring{fill:none;stroke:#8feaff;stroke-opacity:.21;stroke-width:1;stroke-dasharray:3 10;transform-origin:328px 188px;animation:orbitSpin 22s linear infinite}
+.hero-illustration{position:relative;z-index:1;width:100%;height:100%;max-width:none;overflow:visible;filter:drop-shadow(0 24px 35px rgba(0,10,32,.22))}
+.radar-ring{fill:none;stroke:#8feaff;stroke-opacity:.21;stroke-width:1;stroke-dasharray:3 10;transform-origin:710px 228px;animation:orbitSpin 22s linear infinite}
 .radar-two{stroke:#80aaff;stroke-opacity:.14;stroke-dasharray:1 14;animation-direction:reverse;animation-duration:31s}
-.svg-kicker{fill:#72dfff;font:700 8px var(--font);letter-spacing:1.1px}
-.svg-heading{fill:#f1f8ff;font:700 14px var(--font);letter-spacing:.2px}
-.svg-label{fill:#95b9df;font:700 7px var(--font);letter-spacing:.7px}
-.svg-value{fill:#7cf7dc;font:800 23px var(--font)}
-.svg-unit{fill:#9cbde2;font:600 7px var(--font)}
-.svg-mini{fill:#8be9ff;font:700 5.5px var(--font);letter-spacing:.5px}
-.svg-row-title{fill:#e8f5ff;font:700 8px var(--font)}
-.svg-row-sub{fill:#80b9e9;font:600 6px var(--font);letter-spacing:.5px}
-.live-chip-bg{fill:#153d70;stroke:#69d7ff;stroke-opacity:.34}
-.live-chip-dot{fill:#67f0c0;filter:drop-shadow(0 0 4px #67f0c0);animation:livePulse 1.7s ease-out infinite}
-.svg-chip{fill:#aff6ff;font:700 5.5px var(--font);letter-spacing:.45px}
-.oxygen-ring{fill:none;stroke:#2b527f;stroke-width:3}
-.oxygen-progress{fill:none;stroke:#64f0d1;stroke-width:3;stroke-linecap:round;stroke-dasharray:50 42;transform-origin:486px 137px;animation:orbitSpin 8s linear infinite}
-.scanline{fill:none;stroke:#77efff;stroke-width:1.3;stroke-opacity:.45;filter:url(#lineGlow);animation:scanMove 3.2s ease-in-out infinite}
-.data-bar{animation:dataPulse 2.8s ease-in-out infinite alternate;transform-origin:left}
-.art-orbit{fill:none;stroke:rgba(143,218,255,.19);stroke-width:1.3;stroke-dasharray:5 8;transform-origin:279px 166px;animation:orbitSpin 36s linear infinite}
+.hero-pulse{fill:none;stroke:url(#pulseGradient);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:.72;filter:url(#pulseGlow);stroke-dasharray:850;stroke-dashoffset:850;animation:ecgDraw 3.2s ease-in-out infinite}
+.hero-wave{fill:none;stroke:rgba(164,230,255,.2);stroke-width:1.3;stroke-dasharray:3 15;animation:waveDrift 28s linear infinite}
+.wave-two{stroke:rgba(112,205,255,.13);stroke-dasharray:2 18;animation-direction:reverse;animation-duration:36s}
+.art-orbit{fill:none;stroke:rgba(143,218,255,.19);stroke-width:1.3;stroke-dasharray:5 8;transform-origin:710px 228px;animation:orbitSpin 36s linear infinite}
 .orbit-b{stroke:rgba(92,196,255,.12);stroke-dasharray:2 10;animation-direction:reverse;animation-duration:27s}
-.monitor-float{transform-origin:275px 170px;animation:monitorFloat 5s ease-in-out infinite}
-.ecg-line{fill:none;stroke:#63f6e6;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:url(#glow);stroke-dasharray:300;stroke-dashoffset:300;animation:ecgDraw 2.6s ease-in-out infinite}
-.ecg-line-two{stroke:#78caff;stroke-width:2;animation-delay:.7s;animation-duration:3.4s}
-.svg-small{fill:#b9d9fb;font:700 9px var(--font);letter-spacing:1px}
-.svg-vitals{fill:#8fffe1;font:700 14px var(--font)}
-.float-chip rect{fill:rgba(245,251,255,.96);stroke:#a5dfff;stroke-width:1.3;filter:drop-shadow(0 8px 12px rgba(0,15,44,.25))}
-.float-chip circle{fill:#daf4ff;stroke:#73cff5;stroke-width:1.3}
-.float-chip path{stroke:#1687c7;stroke-width:1.8;stroke-linecap:round}
-.float-chip text{fill:#123e71;font:700 10px var(--font);letter-spacing:.5px}
-.float-chip .chip-sub{fill:#5681a8;font:600 7px var(--font);letter-spacing:.2px}
-.chip-one{animation:chipFloat 4.2s ease-in-out infinite}
-.chip-two{animation:chipFloat 4.8s ease-in-out infinite reverse}
-.art-cross{fill:#6fdcf8;opacity:.86;filter:drop-shadow(0 0 9px rgba(85,220,255,.55));animation:crossBeat 2.2s ease-in-out infinite;transform-origin:430px 93px}
+.art-cross{fill:#6fdcf8;opacity:.86;filter:drop-shadow(0 0 9px rgba(85,220,255,.55));animation:crossBeat 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 .spark{fill:#aff3ff;filter:drop-shadow(0 0 8px #58cfff);animation:sparkle 2s ease-in-out infinite}
-.spark-b{animation-delay:.7s}.spark-c{animation-delay:1.2s}
+.spark-b{animation-delay:.7s}.spark-c{animation-delay:1.2s}.spark-d{animation-delay:1.5s}
 .hero-orb{position:absolute;border:1px solid rgba(132,212,255,.25);border-radius:50%;pointer-events:none}
 .orb-one{width:280px;height:280px;right:14%;top:-225px;box-shadow:0 0 70px rgba(42,161,255,.08)}
 .orb-two{width:120px;height:120px;right:48%;bottom:-94px;border-color:rgba(132,212,255,.18)}
@@ -368,20 +343,17 @@ body{background:radial-gradient(ellipse at 83% 8%,#e4f2ff 0,transparent 34%),var
 .table-wrap table{box-shadow:0 6px 20px rgba(22,69,117,.045)}
 @keyframes artSweep{0%,20%{transform:translateX(-35%)}70%,100%{transform:translateX(35%)}}
 @keyframes copyGlow{to{transform:translate(-32px,28px);opacity:.65}}
-@keyframes scanMove{0%,10%{transform:translateY(0);opacity:0}25%{opacity:.8}75%{opacity:.5}90%,100%{transform:translateY(178px);opacity:0}}
-@keyframes dataPulse{from{transform:scaleX(.74);opacity:.55}to{transform:scaleX(1);opacity:1}}
 @keyframes livePulse{50%{box-shadow:0 0 0 9px rgba(93,241,196,0)}}
 @keyframes orbitSpin{to{transform:rotate(360deg)}}
-@keyframes monitorFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-@keyframes chipFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-@keyframes ecgDraw{0%{stroke-dashoffset:300;opacity:.3}30%,70%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:-300;opacity:.3}}
+@keyframes waveDrift{to{stroke-dashoffset:-240}}
+@keyframes ecgDraw{0%{stroke-dashoffset:850;opacity:.25}30%,70%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:-850;opacity:.25}}
 @keyframes crossBeat{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.16);opacity:1}}
 @keyframes sparkle{0%,100%{opacity:.35;transform:scale(.65)}50%{opacity:1;transform:scale(1.35)}}
 @media(max-width:1180px){.role-cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:1000px){.home-hero{height:380px;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:16px}.hero-copy{padding:18px}.hero-art{width:50%;right:16px;top:18px;height:calc(100% - 36px)}.home-hero h1{font-size:clamp(29px,3.6vw,36px)}}
-@media(max-width:720px){.home-hero{display:block;height:auto;min-height:420px;padding-bottom:200px}.hero-copy{position:relative;z-index:3}.hero-art{width:84%;height:230px;right:0;top:auto;bottom:-8px}.home-hero h1{font-size:34px}.hero-stats{margin:15px 0}.role-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.role-card{min-height:86px;padding:9px}.role-icon{width:38px;height:38px;border-radius:12px;font-size:20px}.journey{grid-template-columns:repeat(2,minmax(0,1fr))}.flow-card{min-height:122px;grid-template-columns:42px minmax(0,1fr) 14px;gap:5px 8px;padding:12px 9px}.journey-symbol{width:40px;height:40px;border-radius:14px;font-size:20px}.flow-card strong{font-size:13px}.flow-card small{font-size:11px}}
-@media(max-width:400px){.home-hero{padding-bottom:175px}.hero-art{width:100%;height:195px}.journey{grid-template-columns:1fr}.flow-card{min-height:102px}.role-card-copy small{font-size:10.5px}}
-@media(prefers-reduced-motion:reduce){.live-dot,.monitor-float,.dashboard-float,.ecg-line,.art-orbit,.radar-ring,.oxygen-progress,.scanline,.data-bar,.chip-one,.chip-two,.art-cross,.spark,.hero-copy::before,.hero-art::after,.live-chip-dot{animation:none!important}.hero-cta,.role-card,.flow-card,.ch-card{transition:none!important}}
+@media(max-width:1000px){.home-hero{height:380px;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:16px}.hero-copy{padding:18px}.hero-art{width:100%;right:0;top:0;height:100%}.home-hero h1{font-size:clamp(29px,3.6vw,36px)}}
+@media(max-width:720px){.home-hero{display:block;height:auto;min-height:420px;padding-bottom:200px}.hero-copy{position:relative;z-index:3}.hero-art{width:100%;height:100%;right:0;top:0;bottom:0}.home-hero h1{font-size:34px}.hero-stats{margin:15px 0}.role-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.role-card{min-height:86px;padding:9px}.role-icon{width:38px;height:38px;border-radius:12px;font-size:20px}.journey{grid-template-columns:repeat(2,minmax(0,1fr))}.flow-card{min-height:122px;grid-template-columns:42px minmax(0,1fr) 14px;gap:5px 8px;padding:12px 9px}.journey-symbol{width:40px;height:40px;border-radius:14px;font-size:20px}.flow-card strong{font-size:13px}.flow-card small{font-size:11px}}
+@media(max-width:400px){.home-hero{padding-bottom:175px}.hero-art{width:100%;height:100%}.journey{grid-template-columns:1fr}.flow-card{min-height:102px}.role-card-copy small{font-size:10.5px}}
+@media(prefers-reduced-motion:reduce){.live-dot,.hero-pulse,.hero-wave,.art-orbit,.radar-ring,.art-cross,.spark,.hero-copy::before,.hero-art::after{animation:none!important}.hero-cta,.role-card,.flow-card,.ch-card{transition:none!important}}
 
 /* Premium ER home cards: illustrated roles and patient journey */
 .role-cards{gap:13px}
@@ -398,9 +370,9 @@ body{background:radial-gradient(ellipse at 83% 8%,#e4f2ff 0,transparent 34%),var
 .role-card[aria-checked="true"]{background:linear-gradient(150deg,#e7f7ff,#fff);box-shadow:0 0 0 2px rgba(69,200,242,.18),0 14px 30px rgba(17,98,172,.14)}
 .role-check{z-index:2;right:10px;top:10px}
 .journey{grid-template-columns:repeat(auto-fit,minmax(182px,1fr));gap:14px}
-.flow-card{isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) 25px;grid-template-rows:105px auto;gap:3px 4px;align-items:center;min-height:208px;padding:15px 15px 16px;border-radius:20px;background:linear-gradient(150deg,#fff 8%,#f1f8ff 100%);box-shadow:0 10px 24px rgba(13,58,110,.075)}
+.flow-card{isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) 25px;grid-template-rows:130px auto;gap:3px 4px;align-items:center;min-height:233px;padding:15px 15px 16px;border-radius:20px;background:linear-gradient(150deg,#fff 8%,#f1f8ff 100%);box-shadow:0 10px 24px rgba(13,58,110,.075)}
 .flow-card::before{z-index:-1;width:155px;height:155px;right:-55px;top:-72px;background:radial-gradient(circle,rgba(50,185,239,.17),rgba(55,121,210,.025) 68%,transparent 70%)}
-.flow-card::after{content:"";position:absolute;z-index:-1;left:15px;right:15px;top:107px;height:1px;background:linear-gradient(90deg,rgba(59,158,220,.22),rgba(59,158,220,0))}
+.flow-card::after{content:"";position:absolute;z-index:-1;left:15px;right:15px;top:132px;height:1px;background:linear-gradient(90deg,rgba(59,158,220,.22),rgba(59,158,220,0))}
 .journey-symbol{grid-row:1;grid-column:1/3;width:100%;height:102px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 70%,rgba(61,180,233,.12),transparent 65%);box-shadow:none;border-radius:14px;overflow:visible}
 .journey-illustration{width:94px;height:94px;overflow:visible;filter:drop-shadow(0 12px 10px rgba(18,78,142,.2));transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s}
 .journey-illustration .scene-disc{stroke:rgba(255,255,255,.85);stroke-width:1.2}
@@ -412,8 +384,8 @@ body{background:radial-gradient(ellipse at 83% 8%,#e4f2ff 0,transparent 34%),var
 .flow-arrow{grid-row:2;grid-column:2;align-self:start;margin-top:9px;width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:#e2f3ff;color:#267dbd;font-size:15px}
 .flow-card:hover .flow-arrow{background:#146ab4;color:white;transform:translate(2px,-2px)}
 @media(max-width:1180px){.role-cards{grid-template-columns:repeat(4,minmax(0,1fr))}.journey{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:720px){.role-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.role-card{min-height:145px}.role-art{width:68px;height:68px}.role-portrait{width:64px;height:64px}.journey{grid-template-columns:repeat(2,minmax(0,1fr))}.flow-card{min-height:194px;grid-template-rows:94px auto;padding:12px}.journey-symbol{height:92px}.journey-illustration{width:84px;height:84px}.flow-card::after{top:96px}}
-@media(max-width:400px){.role-card small{font-size:10.5px}.journey{grid-template-columns:1fr}.flow-card{min-height:166px;grid-template-columns:90px minmax(0,1fr) 24px;grid-template-rows:auto;padding:12px}.flow-card::after{display:none}.journey-symbol{grid-row:1;grid-column:1;height:100px}.flow-copy{grid-row:1;grid-column:2;align-self:center;min-height:0;padding:0 3px}.flow-card .n{right:11px;top:8px}.flow-arrow{grid-row:1;grid-column:3;align-self:end;margin:0 0 5px}.journey-illustration{width:84px;height:84px}}
+@media(max-width:720px){.role-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.role-card{min-height:145px}.role-art{width:68px;height:68px}.role-portrait{width:64px;height:64px}.journey{grid-template-columns:repeat(2,minmax(0,1fr))}.flow-card{min-height:214px;grid-template-rows:114px auto;padding:12px}.journey-symbol{height:112px}.journey-illustration{width:84px;height:84px}.flow-card::after{top:116px}}
+@media(max-width:400px){.role-card small{font-size:10.5px}.journey{grid-template-columns:1fr}.flow-card{min-height:186px;grid-template-columns:90px minmax(0,1fr) 24px;grid-template-rows:auto;padding:12px}.flow-card::after{display:none}.journey-symbol{grid-row:1;grid-column:1;height:120px}.flow-copy{grid-row:1;grid-column:2;align-self:center;min-height:0;padding:0 3px}.flow-card .n{right:11px;top:8px}.flow-arrow{grid-row:1;grid-column:3;align-self:end;margin:0 0 5px}.journey-illustration{width:84px;height:84px}}
 @media(prefers-reduced-motion:reduce){.role-art,.journey-illustration{transition:none!important}}
 .role-card,.flow-card{transform-style:preserve-3d;perspective:900px}
 .role-card:hover{transform:translateY(-6px) rotateX(3deg) rotateY(-3deg);box-shadow:0 19px 34px rgba(18,77,136,.16)}
@@ -628,10 +600,10 @@ body{background:linear-gradient(135deg,#f3f8fd 0%,#edf5fb 52%,#f5f9fd 100%)}
 .subrole-art-er_nurse_screening video.subrole-portrait{object-fit:contain;object-position:center;animation:none!important;transform:none!important;filter:none}
 @media(max-width:900px){.role-card{grid-template-columns:94px minmax(0,1fr);gap:10px;padding:10px}.role-art{width:90px;height:90px}.role-card strong{font-size:14px}.role-card small{font-size:11px}}
 @media(max-width:720px){.role-cards{grid-template-columns:1fr;gap:10px}.role-card{grid-template-columns:92px minmax(0,1fr);min-height:116px;padding:10px}.role-art{width:88px;height:88px}.role-card-copy{padding:0 3px}.role-card strong{font-size:15px}.role-card small{font-size:11px}}
-.journey-symbol{grid-column:1/3;grid-row:1;height:105px;padding:0;overflow:hidden;border:1px solid rgba(185,217,239,.7);border-radius:13px;background:#e5f2f6;box-shadow:inset 0 1px rgba(255,255,255,.8),0 7px 15px rgba(18,78,142,.11)}
+.journey-symbol{grid-column:1/3;grid-row:1;height:130px;padding:0;overflow:hidden;border:1px solid rgba(185,217,239,.7);border-radius:13px;background:#e5f2f6;box-shadow:inset 0 1px rgba(255,255,255,.8),0 7px 15px rgba(18,78,142,.11)}
 .journey-image{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:inherit;filter:saturate(1.03) contrast(1.02)}
-@media(max-width:720px){.journey-symbol{height:94px}}
-@media(max-width:400px){.journey-symbol{grid-column:1;grid-row:1;height:100px}}
+@media(max-width:720px){.journey-symbol{height:114px}}
+@media(max-width:400px){.journey-symbol{grid-column:1;grid-row:1;height:120px}}
 
 /* Lower home sections: clear chapter-group hierarchy and balanced card rows. */
 .group{margin-top:34px}
@@ -671,3 +643,10 @@ body{background:linear-gradient(135deg,#f3f8fd 0%,#edf5fb 52%,#f5f9fd 100%)}
 .nurse-subrole>.subrole-arrow{position:absolute;z-index:3;top:10px;right:10px;display:grid!important;place-items:center;width:28px;height:28px;border:1px solid rgba(255,255,255,.38);border-radius:50%;background:rgba(8,42,68,.48);color:#fff!important;backdrop-filter:blur(6px)}
 .subrole-art-label{top:10px;bottom:auto}
 @media(max-width:520px){.nurse-subrole{min-height:165px;flex-basis:100%}.nurse-subrole>.subrole-copy{right:9px;bottom:9px;left:9px}.subrole-art-er_nurse_screening video.subrole-portrait{object-position:center!important}}
+/* Keep the nurse role captions compact so the patient and tablet remain visible. */
+.nurse-subrole>.subrole-copy{right:10px!important;bottom:9px!important;left:auto!important;width:max-content!important;max-width:min(72%,250px)!important;gap:1px;padding:5px 8px!important;border-radius:9px!important;backdrop-filter:blur(5px)}
+.nurse-subrole .subrole-kicker{font-size:7px;line-height:1.15;letter-spacing:.06em}
+.nurse-subrole[data-subrole="er_nurse_triage"] .subrole-copy strong{font-size:12px;line-height:1.2}
+.nurse-subrole[data-subrole="er_nurse_screening"] .subrole-copy strong{font-size:12px;line-height:1.2}
+.nurse-subrole[data-subrole="er_nurse_triage"] .subrole-copy small{font-size:9px;line-height:1.25}
+.nurse-subrole[data-subrole="er_nurse_screening"] .subrole-copy small{font-size:9px;line-height:1.25}
