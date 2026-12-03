@@ -62,6 +62,79 @@
     const n = cards[(i + d + cards.length) % cards.length]; n.focus(); n.click();
   });
 
+  /* ---------- หัวเว็บ: ภาพจำลองหน้า "ภาพรวมห้องฉุกเฉิน" ของแอป ---------- */
+  (function heroBoard() {
+    const hs = $('#heroSearch'); if (hs) hs.addEventListener('click', () => M.search && M.search.open());
+    const quick = $('#heroQuick');
+    if (quick) quick.innerHTML = (M.READY || []).map(id => chapterById(id)).filter(Boolean).slice(1, 4)
+      .map(c => `<a href="${chapterUrl(c.id)}">${esc(c.title.replace(/\s*\(.*?\)\s*/g, ' ').trim())}</a>`).join('');
+    const tab = $('#heroTab'); if (!tab) return;
+    const now = () => new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
+    const ESI = { 1: ['Resuscitation', 'r'], 3: ['Urgent', 'o'], 4: ['Less Urgent', 'g'], 0: ['ยังไม่คัดกรอง', 'n'] };
+    const pts = [
+      { esi: 1, vit: 'RR 23', name: 'นาง สมใจ ตัวอย่าง', qn: 22, stay: '10 นาที', av: 'f2' },
+      { esi: 3, vit: 'BP 120/80', name: 'นาย บุญมี สมมติ', qn: 9, stay: '4 ชม. 15 นาที', av: 'm1' },
+      { esi: 3, vit: 'BP 128/84', name: 'นาย วีระ ทดลอง', qn: 15, stay: '2 ชม. 21 นาที', av: 'm2' },
+      { esi: 4, vit: 'HR 104', name: 'น.ส. ปลา ตัวอย่าง', qn: 7, stay: '4 ชม. 44 นาที', av: 'f1' },
+      { esi: 4, vit: 'BT 37.8', name: 'น.ส. ทองดี สมมติ', qn: 17, stay: '54 นาที', av: 'f3' },
+    ];
+    const card = p => `<div class="tp-card esi-${ESI[p.esi][1]}"><div class="tp-vit"><small>สัญญาณชีพ</small><b>${p.vit}</b><svg viewBox="0 0 90 16"><path d="M0 9h30l5-7 6 13 5-6h44"/></svg></div>
+      <div class="tp-body"><span class="tp-av ${p.av}"><i></i></span><small>ฉุกเฉิน ผู้ป่วยตรวจโรคทั่วไป</small><b>${p.name}</b><span class="tp-meta"><span>QN ${p.qn}</span><span>อยู่ใน ER <b>${p.stay}</b></span></span></div></div>`;
+    const group = (k, list) => `<div class="tp-group"><span class="tp-tag esi-${ESI[k][1]}"><i></i>${ESI[k][0]} <b>${list.length}</b></span><div class="tp-cards">${list.map(card).join('')}</div></div>`;
+    tab.innerHTML = `
+      <div class="tp-rail"><span class="on"><i class="ic-grid"></i>ภาพรวม</span><span><i class="ic-list"></i>Triage</span><span><i class="ic-plus"></i>คัดกรอง</span><span><i class="ic-out"></i>หลังการตรวจ</span><span><i class="ic-eye"></i>สังเกตอาการ</span><span class="tp-bell"><i></i><em>3</em></span></div>
+      <div class="tp-side"><h5>ภาพรวมห้องฉุกเฉิน</h5><small>อัปเดตข้อมูลทุก 1 นาที</small>
+        <div class="tp-btn"><i>＋</i>ส่งตรวจผู้ป่วยใหม่</div>
+        <div class="tp-box"><small>รอรับบริการ</small><b id="tpWait">12</b> ราย<div class="tp-ppl"><span>รอคัดกรอง 6</span><span>รอตรวจ 6</span></div></div>
+        <div class="tp-two"><div class="tp-box"><small>เวลารอ</small><b>164</b> นาที<div class="tp-bar"><i></i></div><em>เกินเป้า</em></div><div class="tp-box"><small>รอสังเกตอาการ</small><b>0</b> ราย</div></div>
+        <div class="tp-box tp-chart"><small>ผู้ป่วยเข้าออกรายชั่วโมง</small><svg viewBox="0 0 160 46"><path class="ln" d="M0 40h70l8-6 10 1 8-4 8 6 8-5 6 6 8-14 6 14h10"/><path class="now" d="M148 4v40"/></svg></div>
+      </div>
+      <div class="tp-main"><div class="tp-head"><div><small>ผู้ป่วยในห้องฉุกเฉิน</small><b><span id="tpCount">12</span> <em>ราย</em></b><small>เมื่อ <span id="tpTime">${now()}</span></small></div>
+        <div class="tp-esibar"><i class="r" style="flex:1"></i><i class="o" style="flex:2"></i><i class="g" style="flex:2"></i></div></div>
+        <div class="tp-tabs"><span class="on">▦ การ์ด</span><span>≡</span><span>ESI ▾</span><span class="ft">⏱ Fast track</span></div>
+        <div class="tp-scroll"><div class="tp-track" id="tpTrack">${group(1, pts.filter(p => p.esi === 1))}${group(3, pts.filter(p => p.esi === 3))}${group(4, pts.filter(p => p.esi === 4))}${group(1, pts.filter(p => p.esi === 1))}</div></div>
+      </div>`;
+    // ปรับขนาดแท็บเล็ตให้พอดีพื้นที่
+    const frame = tab.parentElement;
+    const fit = () => {
+      const w = frame.clientWidth, base = w >= 760 ? 1060 : 760, h = w >= 760 ? 500 : 472;
+      tab.style.width = base + 'px'; tab.style.height = h + 'px';
+      tab.style.transform = `scale(${w / base})`; frame.style.height = (h * w / base) + 'px';
+    };
+    fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(frame); else addEventListener('resize', fit);
+    setInterval(() => { const t = $('#tpTime'); if (t) t.textContent = now(); }, 30000);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // ชิ้นส่วนลอย: การ์ดผู้ป่วย ESI 1
+    const fc = $('#fxCard'); if (fc) fc.innerHTML = card(pts[0]);
+    const t2 = $('#tpTime2'); if (t2) t2.textContent = now();
+    // 3D: เอียงตามเมาส์ + ตั้งตรงเมื่อเลื่อนหน้า
+    const hero = $('#hero'), stage = $('#hero3d');
+    if (hero && stage && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let raf = 0, mx = 0, my = 0;
+      const apply = () => {
+        raf = 0;
+        const r = hero.getBoundingClientRect(), vh = innerHeight || 800;
+        const prog = Math.min(1, Math.max(0, (vh - r.top - r.height * 0.35) / (vh * 0.9)));
+        stage.style.setProperty('--p', prog.toFixed(3));
+        stage.style.setProperty('--mx', mx.toFixed(3)); stage.style.setProperty('--my', my.toFixed(3));
+      };
+      const req = () => { if (!raf) raf = requestAnimationFrame(apply); };
+      hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width * 2 - 1; my = (e.clientY - r.top) / r.height * 2 - 1; req(); });
+      hero.addEventListener('pointerleave', () => { mx = my = 0; req(); });
+      addEventListener('scroll', req, { passive: true }); apply();
+    }
+    // แจ้งเตือนเด้งเป็นระยะ + ตัวเลขขยับ
+    const toast = $('#heroToast'), txt = $('#heroToastTxt');
+    const msgs = ['ESI 1 ยังไม่ได้พบแพทย์', 'ผู้ป่วยใหม่ QN 23 รอคัดกรอง', 'ผู้ป่วยรอตรวจเกินเกณฑ์ 5 ราย', 'QN 9 บันทึกสัญญาณชีพแล้ว'];
+    let k = 0, cnt = 12;
+    setInterval(() => {
+      if (document.hidden) return;
+      txt.textContent = msgs[k++ % msgs.length];
+      toast.classList.remove('show'); void toast.offsetWidth; toast.classList.add('show');
+      cnt = cnt >= 14 ? 12 : cnt + 1; $('#tpCount').textContent = cnt; $('#tpWait').textContent = cnt;
+    }, 3200);
+  })();
+
   /* ---------- แผนภาพเส้นทาง ---------- */
   $('#journey').innerHTML = M.JOURNEY.map((j, k) => {
     const c = chapterById(j.chapter);

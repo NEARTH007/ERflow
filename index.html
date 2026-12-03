@@ -8,39 +8,35 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/manual.css?v=20261203c">
+<link rel="stylesheet" href="assets/css/manual.css?v=20261203h">
 </head>
 <body>
 <div class="layout home">
   <aside class="sidebar" id="sidebar"></aside>
   <main id="main" tabindex="-1">
-    <header class="hero home-hero">
-      <canvas id="heroCanvas" aria-hidden="true"></canvas>
-      <div class="hero-copy">
-        <div class="crumb"><span class="live-dot"></span> HOSxP · EMERGENCY DEPARTMENT</div>
-        <h1>คู่มือการใช้งาน<br><span>ระบบห้องฉุกเฉิน <b class="er-mark">ER</b></span></h1>
-        <p>ทุกขั้นตอนสำคัญ รวมไว้ในที่เดียว — ค้นหา เลือกบทบาท และตามเส้นทางผู้ป่วยได้อย่างมั่นใจ</p>
-        <div class="hero-stats" aria-label="ภาพรวมคู่มือ">
-          <div><strong>3</strong><span>โซนงาน</span></div><i></i><div><strong>7</strong><span>ขั้นตอน</span></div><i></i><div><strong id="statChapters">18</strong><span>บทคู่มือ</span></div>
+    <header class="hx" id="hero">
+      <div class="hx-bg" aria-hidden="true"><i class="hx-blob b1"></i><i class="hx-blob b2"></i><i class="hx-blob b3"></i><i class="hx-grid"></i></div>
+      <div class="hx-copy">
+        <span class="hx-kicker"><span class="hx-live"></span> HOSxP ER · คู่มือแอปห้องฉุกเฉิน <b>NEW</b></span>
+        <h1><span>ทำงาน ER</span> <em>ให้ลื่นทุกขั้นตอน</em></h1>
+        <p>ตั้งแต่ผู้ป่วยมาถึงจนจำหน่าย ดูวิธีกดทีละขั้น แยกตามบทบาท ค้นหาได้ในไม่กี่วินาที</p>
+        <button class="hx-search" id="heroSearch" type="button"><span class="hx-search-ic" aria-hidden="true">⌕</span><span class="hx-search-txt">ค้นหา เช่น คัดแยก, สั่งยา, จำหน่าย…</span><kbd>Ctrl K</kbd></button>
+        <div class="hx-quick"><span>เริ่มเร็ว</span><span id="heroQuick"></span></div>
+        <div class="hx-stats"><b>3</b> โซนงาน <i></i> <b>7</b> ขั้นตอน <i></i> <b id="statChapters">18</b> บทคู่มือ</div>
+      </div>
+      <div class="hx-stage" aria-hidden="true">
+        <div class="hx-3d" id="hero3d">
+          <div class="tab-frame"><div class="tab-scale" id="heroTab"></div></div>
+          <div class="fx fx-card" style="--d:90"><div id="fxCard"></div></div>
+          <div class="fx fx-wait" style="--d:60"><small>เวลารอ</small><b>164</b> นาที<div class="tp-bar"><i></i></div><em>เกินเป้า 30 นาที</em></div>
+          <div class="fx fx-btn" style="--d:120"><i>＋</i>ส่งตรวจผู้ป่วยใหม่</div>
+          <div class="fx fx-toast" id="heroToast" style="--d:140"><span class="hx-toast-ic">!</span><span><small>แจ้งเตือน · <span id="tpTime2"></span></small><b id="heroToastTxt">ESI 1 ยังไม่ได้พบแพทย์</b></span></div>
+          <div class="pin pin-1"><span>1</span><p><b>เริ่มที่นี่</b>ส่งตรวจผู้ป่วยใหม่</p></div>
+          <div class="pin pin-2"><span>2</span><p><b>สีตามระดับ ESI</b>แดง ส้ม เขียว</p></div>
+          <div class="pin pin-3"><span>3</span><p><b>แจ้งเตือนอัตโนมัติ</b>เมื่อรอเกินเกณฑ์</p></div>
         </div>
-        <a class="hero-cta" href="#patient-journey">เริ่มดูเส้นทางผู้ป่วย <span aria-hidden="true">↗</span></a>
+        <div class="hx-legend">ภาพจำลองแอป · ข้อมูลสมมติ</div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg class="hero-illustration" viewBox="0 0 1000 460" preserveAspectRatio="xMidYMid slice" role="presentation">
-          <defs>
-            <linearGradient id="pulseGradient" x1="0" x2="1"><stop stop-color="#61d9ff" stop-opacity=".15"/><stop offset=".52" stop-color="#b0faff"/><stop offset="1" stop-color="#67f0d7" stop-opacity=".35"/></linearGradient>
-            <filter id="pulseGlow" x="-20%" y="-80%" width="140%" height="260%"><feGaussianBlur stdDeviation="5" result="glow"/><feMerge><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-          </defs>
-          <path class="hero-wave wave-one" d="M-20 355C120 285 185 405 340 350S620 292 790 344s155 34 245-8"/>
-          <path class="hero-wave wave-two" d="M-20 390C130 330 206 438 390 378s315-68 440-19 112 32 205-7"/>
-          <circle class="art-orbit orbit-a" cx="710" cy="228" r="198"/><circle class="art-orbit orbit-b" cx="710" cy="228" r="151"/>
-          <circle class="radar-ring radar-one" cx="710" cy="228" r="222"/><circle class="radar-ring radar-two" cx="710" cy="228" r="240"/>
-          <path class="hero-pulse" d="M450 242h28l24-2 28-34 25 61 34-116 38 151 36-63 30 2h307"/>
-          <path class="art-cross" d="M865 54h20v21h21v20h-21v21h-20V95h-21V75h21z"/>
-          <circle class="spark spark-a" cx="112" cy="110" r="4"/><circle class="spark spark-b" cx="424" cy="78" r="5"/><circle class="spark spark-c" cx="946" cy="302" r="4"/><circle class="spark spark-d" cx="795" cy="388" r="3"/>
-        </svg>
-      </div>
-      <div class="hero-orb orb-one" aria-hidden="true"></div><div class="hero-orb orb-two" aria-hidden="true"></div>
     </header>
 
     <section class="home-sec" aria-labelledby="roleTitle">
@@ -69,9 +65,9 @@
 </div>
 
 <!-- ลำดับโหลด: data → core → หน้า -->
-<script src="data/roles.js?v=20261203c"></script>
-<script src="data/manifest.js?v=20261203c"></script>
-<script src="assets/js/core.js?v=20261203c"></script>
-<script src="assets/js/home-page.js?v=20261203c"></script>
+<script src="data/roles.js?v=20261203h"></script>
+<script src="data/manifest.js?v=20261203h"></script>
+<script src="assets/js/core.js?v=20261203h"></script>
+<script src="assets/js/home-page.js?v=20261203h"></script>
 </body>
 </html>
