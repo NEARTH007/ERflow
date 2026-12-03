@@ -80,17 +80,33 @@
                 : j.chapter === 'discharge'
                   ? 'assets/images/journey/care-summary.png'
                   : `assets/images/journey/er-step-${String(k + 1).padStart(2, '0')}-photo.jpg?v=20261202c`;
-    return `<a class="flow-card" href="${chapterUrl(j.chapter)}" data-roles="${c ? c.roles.join(' ') : 'all'}" style="--step:${k}">
+    return `<a class="flow-card" href="${chapterUrl(j.chapter)}" data-roles="${c ? c.roles.join(' ') : 'all'}" data-phase="${j.phase || ''}" style="--step:${k}">
       <span class="journey-symbol" aria-hidden="true"><img class="journey-image" src="${image}" alt="" loading="lazy"></span><span class="n">${String(k + 1).padStart(2, '0')}</span><span class="flow-copy"><strong>${esc(j.title)}</strong><small>${esc(j.desc)}</small><em class="flow-action">ดูวิธีใช้งาน</em></span></a>`;
   }).join('');
+
+  /* ---------- แผนที่ 3 โซน ---------- */
+  $('#flowPhases').innerHTML = (M.PHASES || []).map(p => {
+    const steps = M.JOURNEY.map((j, k) => ({ ...j, k })).filter(j => j.phase === p.id);
+    return `<li class="phase" data-phase="${p.id}"><button class="phase-head" type="button" data-phase="${p.id}"><span class="phase-num">${p.id}</span><span><em>${p.en}</em><strong>${esc(p.title)}</strong><small>${esc(p.desc)}</small></span></button>
+      <div class="phase-steps">${steps.map(j => `<a href="${chapterUrl(j.chapter)}"><b>${String(j.k + 1).padStart(2, '0')}</b>${esc(j.title)}<i aria-hidden="true">↗</i></a>`).join('')}</div></li>`;
+  }).join('');
+  const setPhase = id => {
+    $$('#flowMap [data-phase]').forEach(el => el.classList.toggle('is-on', el.dataset.phase === String(id)));
+    $$('#journey .flow-card').forEach(el => el.classList.toggle('is-off', el.dataset.phase !== String(id)));
+  };
+  $$('#flowMap button[data-phase]').forEach(b => {
+    ['mouseenter', 'focus', 'click'].forEach(ev => b.addEventListener(ev, () => setPhase(b.dataset.phase)));
+  });
+  setPhase(1);
+  const sc = $('#statChapters'); if (sc) sc.textContent = M.CHAPTERS.length;
 
   /* ---------- การ์ดบทแยกหมวด ---------- */
   $('#groups').innerHTML = M.GROUPS.map((g, groupIndex) => {
     const items = M.CHAPTERS.filter(c => c.group === g.id);
     if (!items.length) return '';
     return `<section class="group" data-group="${g.id}"><div class="group-heading"><span class="group-index" aria-hidden="true">${String(groupIndex + 1).padStart(2, '0')}</span><h2>${esc(g.title)}</h2><span class="group-count">${items.length} บท</span></div><div class="cards">${items.map(c => `
-      <a class="ch-card" href="${chapterUrl(c.id)}" data-roles="${c.roles.join(' ')}">
-        <span class="num">บทที่ ${c.num}</span>${c.hasClip ? '<span class="clip-badge">▶ มีคลิป</span>' : ''}
+      <a class="ch-card ${(M.READY || []).includes(c.id) ? 'is-ready' : 'is-draft'}" href="${chapterUrl(c.id)}" data-roles="${c.roles.join(' ')}">
+        <span class="num">บทที่ ${c.num}</span><span class="status-badge">${(M.READY || []).includes(c.id) ? 'พร้อมใช้' : 'กำลังจัดทำ'}</span>${c.hasClip ? '<span class="clip-badge">▶ มีคลิป</span>' : ''}
         <strong>${esc(c.title)}</strong><small>${esc(c.summary)}</small></a>`).join('')}</div></section>`;
   }).join('');
 

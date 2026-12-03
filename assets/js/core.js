@@ -124,7 +124,7 @@ window.Manual = window.Manual || {};
         const items = M.CHAPTERS.filter(c => c.group === g.id);
         if (!items.length) return '';
         return `<div class="nav-group" data-group="${g.id}"><h4>${esc(g.title)}</h4><ul>${items.map(c =>
-          `<li data-roles="${c.roles.join(' ')}"><a href="${chapterUrl(c.id)}" ${c.id === currentId ? 'aria-current="page"' : ''}>${esc(c.title)}</a></li>`).join('')}</ul></div>`;
+          `<li data-roles="${c.roles.join(' ')}" class="${(M.READY || []).includes(c.id) ? 'is-ready' : 'is-draft'}"><a href="${chapterUrl(c.id)}" ${c.id === currentId ? 'aria-current="page"' : ''}>${esc(c.title)}</a></li>`).join('')}</ul></div>`;
       }).join('')}</nav>`;
     $('#roleSelect').addEventListener('change', e => Role.set(e.target.value));
 

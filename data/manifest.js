@@ -32,12 +32,20 @@ Manual.CHAPTERS = [
   { id: 'setup', num: 60, group: 'admin', roles: ['admin'], title: 'ตั้งค่าและสิทธิ์ผู้ใช้ ER', summary: 'โครงคู่มือสำหรับผู้ดูแลระบบ' },
 ];
 
-Manual.JOURNEY = [
-  { title: 'รับผู้ป่วย', desc: 'ค้นหาหรือเริ่ม visit ใน ER', chapter: 'patient-arrival' },
-  { title: 'คัดแยก', desc: 'บันทึกข้อมูลตามแนวทางหน่วยงาน', chapter: 'triage' },
-  { title: 'ประเมิน', desc: 'บันทึกข้อมูลพยาบาลและแพทย์', chapter: 'nurse-assessment' },
-  { title: 'บันทึกใน Workbench', desc: 'ติดตามข้อมูลในหน้าทำงาน ER', chapter: 'er-workbench' },
-  { title: 'ตรวจและรักษา', desc: 'คำสั่งตรวจและการรักษา', chapter: 'orders' },
-  { title: 'ติดตามอาการ', desc: 'ประเมินซ้ำและบันทึกผล', chapter: 'reevaluation' },
-  { title: 'สรุปผลการดูแล', desc: 'รับไว้ ส่งต่อ หรือจำหน่าย', chapter: 'discharge' },
+Manual.PHASES = [
+  { id: 1, title: 'คัดกรอง', en: 'TRIAGE', desc: 'รับผู้ป่วยเข้าระบบและจัดลำดับความเร่งด่วน' },
+  { id: 2, title: 'ตรวจรักษา', en: 'TREATMENT', desc: 'ประเมิน สั่งการรักษา และติดตามอาการ' },
+  { id: 3, title: 'หลังการตรวจ', en: 'DISCHARGE', desc: 'สรุปผล รับไว้ ส่งต่อ หรือจำหน่าย' },
 ];
+Manual.JOURNEY = [
+  { title: 'รับผู้ป่วย', desc: 'ค้นหาหรือเริ่ม visit ใน ER', chapter: 'patient-arrival', phase: 1 },
+  { title: 'คัดแยก', desc: 'บันทึกข้อมูลตามแนวทางหน่วยงาน', chapter: 'triage', phase: 1 },
+  { title: 'ประเมิน', desc: 'บันทึกข้อมูลพยาบาลและแพทย์', chapter: 'nurse-assessment', phase: 2 },
+  { title: 'บันทึกใน Workbench', desc: 'ติดตามข้อมูลในหน้าทำงาน ER', chapter: 'er-workbench', phase: 2 },
+  { title: 'ตรวจและรักษา', desc: 'คำสั่งตรวจและการรักษา', chapter: 'orders', phase: 2 },
+  { title: 'ติดตามอาการ', desc: 'ประเมินซ้ำและบันทึกผล', chapter: 'reevaluation', phase: 2 },
+  { title: 'สรุปผลการดูแล', desc: 'รับไว้ ส่งต่อ หรือจำหน่าย', chapter: 'discharge', phase: 3 },
+];
+
+/** บทที่มีเนื้อหาแล้ว — บทอื่นแสดงป้าย "กำลังจัดทำ" */
+Manual.READY = ['er-overview', 'patient-arrival', 'triage', 'er-workbench'];
