@@ -119,20 +119,68 @@
         stage.style.setProperty('--mx', mx.toFixed(3)); stage.style.setProperty('--my', my.toFixed(3));
       };
       const req = () => { if (!raf) raf = requestAnimationFrame(apply); };
-      hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width * 2 - 1; my = (e.clientY - r.top) / r.height * 2 - 1; req(); });
+      hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width * 2 - 1; my = (e.clientY - r.top) / r.height * 2 - 1; hero.style.setProperty('--sx', (e.clientX - r.left) + 'px'); hero.style.setProperty('--sy', (e.clientY - r.top) + 'px'); hero.classList.add('lit'); req(); });
+      hero.addEventListener('pointerleave', () => hero.classList.remove('lit'));
       hero.addEventListener('pointerleave', () => { mx = my = 0; req(); });
       addEventListener('scroll', req, { passive: true }); apply();
     }
-    // แจ้งเตือนเด้งเป็นระยะ + ตัวเลขขยับ
+    // ช่องค้นหาพิมพ์ตัวอย่างเอง
+    const st = $('.hx-search-txt');
+    if (st && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const qs = ['ค้นหา เช่น คัดแยกผู้ป่วย ESI 2', 'ค้นหา เช่น ส่งตรวจผู้ป่วยใหม่', 'ค้นหา เช่น สั่งยาใน Workbench', 'ค้นหา เช่น จำหน่ายผู้ป่วยกลับบ้าน'];
+      let qi = 0, ci = 0, del = false;
+      const type = () => {
+        const q = qs[qi];
+        st.textContent = q.slice(0, ci) + '▍';
+        if (!del && ci < q.length) { ci++; return setTimeout(type, 55); }
+        if (!del) { del = true; return setTimeout(type, 1600); }
+        if (ci > 7) { ci--; return setTimeout(type, 22); }
+        del = false; qi = (qi + 1) % qs.length; setTimeout(type, 300);
+      };
+      setTimeout(type, 1400);
+    }
+    // สาธิตอัตโนมัติ: ผู้ป่วยใหม่เข้ามา → เคอร์เซอร์กดคัดแยก → การ์ดเปลี่ยนสีตาม ESI → แจ้งเตือน
     const toast = $('#heroToast'), txt = $('#heroToastTxt');
-    const msgs = ['ESI 1 ยังไม่ได้พบแพทย์', 'ผู้ป่วยใหม่ QN 23 รอคัดกรอง', 'ผู้ป่วยรอตรวจเกินเกณฑ์ 5 ราย', 'QN 9 บันทึกสัญญาณชีพแล้ว'];
-    let k = 0, cnt = 12;
-    setInterval(() => {
-      if (document.hidden) return;
-      txt.textContent = msgs[k++ % msgs.length];
-      toast.classList.remove('show'); void toast.offsetWidth; toast.classList.add('show');
-      cnt = cnt >= 14 ? 12 : cnt + 1; $('#tpCount').textContent = cnt; $('#tpWait').textContent = cnt;
-    }, 3200);
+    const showToast = m => { txt.textContent = m; toast.classList.remove('show'); void toast.offsetWidth; toast.classList.add('show'); };
+    const cursor = document.createElement('div'); cursor.className = 'tp-cursor'; tab.appendChild(cursor);
+    const offs = el => { let x = 0, y = 0; while (el && el !== tab) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return { x, y }; };
+    const moveTo = (el, dx, dy) => { const o = offs(el); cursor.style.transform = `translate(${o.x + dx}px,${o.y + dy}px)`; };
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const names = ['นาย ก้องภพ สมมติ', 'น.ส. ฟ้าใส ตัวอย่าง', 'นาง มาลี ทดลอง', 'นาย ธนา จำลอง', 'ด.ญ. ใบเตย สมมติ'];
+    const vits = [['BP 138/88', 3, 'o', 'Urgent'], ['HR 118', 2, 'o', 'Urgent'], ['BT 38.2', 4, 'g', 'Less Urgent'], ['SpO2 96%', 3, 'o', 'Urgent']];
+    const groups = $$('.tp-group', tab);
+    let qn = 23, cnt = 12, n = 0;
+    cursor.style.transform = 'translate(700px,420px)';
+    const run = async () => {
+      while (true) {
+        if (document.hidden) { await sleep(1000); continue; }
+        const v = vits[n % vits.length], name = names[n % names.length]; n++;
+        const g = groups.find(x => $('.tp-tag', x).classList.contains('esi-' + v[2])) || groups[1];
+        const wrap = $('.tp-cards', g);
+        const tmp = document.createElement('div');
+        tmp.innerHTML = card({ esi: 0, vit: 'ยังไม่ได้วัด', name, qn, stay: '0 นาที', av: n % 2 ? 'm1' : 'f1' });
+        const c = tmp.firstElementChild; c.classList.add('esi-n', 'enter'); c.classList.remove('esi-r', 'esi-o', 'esi-g');
+        $('.tp-body > small', c).textContent = 'ยังไม่คัดกรอง · รอพยาบาลคัดกรอง';
+        wrap.prepend(c);
+        while (wrap.children.length > 3) wrap.lastElementChild.remove();
+        cnt = cnt >= 16 ? 12 : cnt + 1; $('#tpCount').textContent = cnt; $('#tpWait').textContent = cnt;
+        showToast(`ผู้ป่วยใหม่ QN ${qn} · รอคัดกรอง`);
+        await sleep(1100);
+        moveTo(c, 150, 70); await sleep(950);
+        cursor.classList.remove('click'); void cursor.offsetWidth; cursor.classList.add('click');
+        c.classList.add('pick'); await sleep(450);
+        c.classList.remove('esi-n'); c.classList.add('esi-' + v[2]);
+        $('.tp-vit b', c).textContent = v[0];
+        $('.tp-body > small', c).textContent = 'ฉุกเฉิน ผู้ป่วยตรวจโรคทั่วไป';
+        const tagB = $('.tp-tag b', g); tagB.textContent = wrap.children.length;
+        showToast(`QN ${qn} คัดแยกแล้ว · ESI ${v[1]} ${v[3]}`);
+        await sleep(900); c.classList.remove('pick');
+        cursor.style.transform = 'translate(720px,430px)';
+        qn++;
+        await sleep(3600);
+      }
+    };
+    setTimeout(run, 1800);
   })();
 
   /* ---------- แผนภาพเส้นทาง ---------- */
