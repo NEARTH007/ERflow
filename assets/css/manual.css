@@ -1639,3 +1639,13 @@ details.faq>p{margin:0;padding:12px 16px 14px 50px;color:#3b5372}
 .ob-node.s-done b{color:#13874f}
 .ob-node.s-soon i{width:24px;height:24px;margin:-3px 0 1px;border:0;background:#2f5ed8;box-shadow:0 0 0 4px rgba(47,94,216,.2)}
 .ob-node.s-soon b,.ob-node.s-soon small{color:#2f5ed8}
+
+/* แจ้งเตือนต่ำลง ให้อยู่ในส่วนที่มองเห็นตลอดช่วงที่ภาพพื้นหลังเลื่อนขึ้นลง */
+.tab-scale>.fx-alert[class]{top:235px}
+/* ภาพพื้นหลังเลื่อนน้อยลง ไม่หลุดขอบบน */
+@keyframes bgPan{0%{translate:0 0}50%{translate:-30px -25px}100%{translate:-12px -50px}}
+.tab-scale>.fx-alert[class]{top:110px}
+@keyframes bgPan{0%{translate:0 0}50%{translate:-30px -16px}100%{translate:-12px -32px}}
+.tab-scale>.fx-alert[class]{top:88px}
+@keyframes bgPan{0%{translate:0 0}50%{translate:-30px -8px}100%{translate:-12px -16px}}
+.tab-scale>.fx-alert[class]{top:58px}
