@@ -126,9 +126,6 @@
       const pulse = document.createElementNS(NS, 'svg'); pulse.setAttribute('class', 'hx-pulse'); pulse.setAttribute('aria-hidden', 'true');
       pulse.innerHTML = '<path class="trace"/><path class="t3"/><path class="t2"/><path class="t1"/><circle class="halo" r="11"/><circle class="hd" r="2.6"/>';
       hero.appendChild(pulse);
-      const hr = document.createElement('div'); hr.className = 'hx-hr'; hr.setAttribute('aria-hidden', 'true');
-      hr.innerHTML = '<i>♥</i><span><small>HR</small><b>78</b></span><em>bpm</em>';
-      hero.appendChild(hr);
       const tails = [['t3', 420], ['t2', 200], ['t1', 60]], BEAT = 250, QRS = 118;
       let pAnims = [], pL = 1, pDur = 1, pSpan = 1, lastBeat = -1;
       const drawPulse = () => {
@@ -145,7 +142,7 @@
         });
       };
       drawPulse(); if (window.ResizeObserver) new ResizeObserver(drawPulse).observe(pulse);
-      const halo = $('.halo', pulse), hd = $('.hd', pulse), hrB = $('b', hr);
+      const halo = $('.halo', pulse), hd = $('.hd', pulse);
       const tick = () => {
         const an = pAnims[2];
         if (an && an.currentTime != null) {
@@ -157,8 +154,6 @@
             const k = Math.floor((pt.x - QRS) / BEAT);
             if (pt.x >= QRS && k !== lastBeat) {
               lastBeat = k;
-              hrB.textContent = 76 + Math.floor(Math.random() * 7);
-              hr.classList.remove('beat'); void hr.offsetWidth; hr.classList.add('beat');
               pulse.classList.remove('beat'); void pulse.getBoundingClientRect(); pulse.classList.add('beat');
             }
           } else { pulse.classList.remove('run'); lastBeat = -1; }
