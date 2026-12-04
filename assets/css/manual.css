@@ -1223,3 +1223,12 @@ body{background:linear-gradient(135deg,#f3f8fd 0%,#edf5fb 52%,#f5f9fd 100%)}
 .journey .flow-card:hover{transform:translateY(-5px)}
 .journey .flow-card:hover .journey-symbol{transform:none}
 .journey .flow-card.role-match .journey-illustration{animation:none}
+
+/* รูปการ์ดเส้นทางใหญ่ขึ้น */
+.journey,.journey[class]{gap:18px}
+.journey .flow-card{padding:6px 6px 10px}
+.journey .journey-symbol{height:124px;border-radius:12px}
+.journey .flow-card:not(:last-child)::after{right:-17px;top:58px}
+/* จอใหญ่ (24 นิ้วขึ้นไป): ขยายพื้นที่หน้าแรกให้การ์ดกว้างขึ้น */
+@media(min-width:1600px){.layout.home main{max-width:1260px}.journey .journey-symbol{height:140px}.journey .flow-card:not(:last-child)::after{top:66px}}
+@media(max-width:1180px){.journey .flow-card{flex-basis:168px}}
