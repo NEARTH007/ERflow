@@ -1189,3 +1189,30 @@ body{background:linear-gradient(135deg,#f3f8fd 0%,#edf5fb 52%,#f5f9fd 100%)}
   .fx-toast{display:none}
   .hx .hx-copy>p{max-width:420px}
 }
+
+/* =================== เส้นทางผู้ป่วย: แถวเดียว 01→07 มีลูกศรเชื่อม =================== */
+.journey,.journey[class]{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:22px;padding:6px 2px 10px;justify-content:stretch}
+.journey .flow-card{position:relative;padding:8px 8px 10px;min-height:0;overflow:visible}
+.journey .journey-symbol{height:92px;border-radius:11px}
+.journey .flow-card strong{font-size:13.5px;line-height:1.3}
+.journey .flow-card small{font-size:11px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.journey .flow-action{font-size:10.5px;padding:2px 8px;margin-top:6px}
+.journey .flow-card .n{font-size:10px}
+/* ลูกศรเชื่อมระหว่างการ์ด */
+.journey .flow-card:not(:last-child)::after{content:"";position:absolute;right:-18px;top:50px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(20,93,168,.18);z-index:2;
+  -webkit-mask:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M5 3.5 8.5 7 5 10.5' fill='none' stroke='%232267c2' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center}
+.journey::before{content:"";grid-column:1/-1;grid-row:1;align-self:start;margin-top:56px;height:2px;background:linear-gradient(90deg,transparent,#b9d6f2 6%,#b9d6f2 94%,transparent);z-index:0}
+.journey .flow-card{grid-row:1;z-index:1}
+/* จอกลาง/มือถือ: เลื่อนแนวนอนแถวเดียว */
+@media(max-width:1180px){
+  .journey,.journey[class]{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:22px;padding:6px 4px 14px;scrollbar-width:thin}
+  .journey::before{display:none}
+  .journey .flow-card{flex:0 0 150px;scroll-snap-align:start}
+}
+@media(max-width:600px){.journey .flow-card{flex-basis:140px}}
+.journey::before{display:none!important}
+.journey .flow-card{grid-row:auto}
+.journey .flow-card:not(:last-child)::after{right:-19px;top:44px;width:16px;height:16px}
+.journey .flow-card:not(:last-child)::after{left:auto;display:block}
+.journey .flow-card:last-child::after{display:none}
+.journey .flow-card{overflow:visible}
