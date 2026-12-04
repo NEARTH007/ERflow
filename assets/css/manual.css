@@ -1232,3 +1232,19 @@ body{background:linear-gradient(135deg,#f3f8fd 0%,#edf5fb 52%,#f5f9fd 100%)}
 /* จอใหญ่ (24 นิ้วขึ้นไป): ขยายพื้นที่หน้าแรกให้การ์ดกว้างขึ้น */
 @media(min-width:1600px){.layout.home main{max-width:1260px}.journey .journey-symbol{height:140px}.journey .flow-card:not(:last-child)::after{top:66px}}
 @media(max-width:1180px){.journey .flow-card{flex-basis:168px}}
+
+/* ลูกศรเชื่อม: อยู่กลางช่องเท่ากันทุกช่อง ไม่ขยับตามการ์ด */
+.journey,.journey[class]{gap:28px}
+.journey .flow-card,.journey .flow-card:hover,.journey .flow-card.role-match,.journey .flow-card.is-hl{transform:none!important;border-width:1px}
+.journey .flow-card.role-match,.journey .flow-card.is-hl{box-shadow:0 0 0 2px #72c9f1,0 12px 26px rgba(13,76,137,.12)}
+.journey .flow-card:hover{box-shadow:0 0 0 2px #9fd6f5,0 16px 30px rgba(13,76,137,.16)}
+.journey .flow-card:not(:last-child)::after{width:20px;height:20px;right:-25px;top:58px;margin:0;background-size:14px}
+@media(min-width:1600px){.journey .flow-card:not(:last-child)::after{top:66px}}
+@media(max-width:1180px){.journey,.journey[class]{gap:28px}}
+
+/* ลูกศรกึ่งกลางเป๊ะ: ช่อง 36px, ลูกศร 22px → เว้น 7px สองข้าง; ไฮไลต์อยู่ในขอบการ์ด */
+.journey,.journey[class]{gap:36px}
+@media(max-width:1180px){.journey,.journey[class]{gap:36px}}
+.journey .flow-card:not(:last-child)::after{width:22px;height:22px;right:-30px;background-size:14px}
+.journey .flow-card.role-match,.journey .flow-card.is-hl{border-color:#72c9f1;box-shadow:inset 0 0 0 1px #72c9f1,0 10px 22px rgba(13,76,137,.10)}
+.journey .flow-card:hover{border-color:#9fd6f5;box-shadow:inset 0 0 0 1px #9fd6f5,0 12px 26px rgba(13,76,137,.14)}
