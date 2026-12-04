@@ -19,7 +19,7 @@
   if (!meta) { renderMissing('ไม่พบบทนี้ในสารบัญ (data/manifest.js)'); return; }
   document.title = `${meta.title} · คู่มือการใช้งานระบบห้องฉุกเฉิน (ER)`;
   $('#pageTitle').textContent = meta.title;
-  $('#crumb').textContent = ((M.GROUPS.find(g => g.id === meta.group) || {}).title || '') + ` · บทที่ ${meta.num}`;
+  $('#crumb').innerHTML = `<a class="crumb-home" href="index.html"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3.5 10.6 12 3.8l8.5 6.8V20a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linejoin=\"round\"/></svg>หน้าแรก</a><span class="crumb-sep">›</span>${esc((M.GROUPS.find(g => g.id === meta.group) || {}).title || '')} · บทที่ ${meta.num}`;
   renderPrevNext();
 
   // โหลดข้อมูลบท
