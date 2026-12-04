@@ -1423,3 +1423,7 @@ body{background:linear-gradient(135deg,#f3f8fd 0%,#edf5fb 52%,#f5f9fd 100%)}
 .nav-group a[aria-current="page"] .nv-dot{background:#1d5c9c;box-shadow:0 0 0 3px rgba(29,92,156,.18)}
 .nav-group a[aria-current="page"]:hover{transform:none;background:linear-gradient(90deg,#d3e6fa,#e8f2fd)}
 .nav-group li.is-draft a[aria-current="page"]{color:#0f4c8f}
+
+/* การ์ด "ทุกบทบาท": 2 บทบาท (พยาบาล + แพทย์) ขนาดเท่ากัน */
+.role-card[data-role="all"] .team-person--nurse,.role-card[data-role="all"] .team-person--doctor{height:84%}
+.role-card[data-role="all"] .team-person--doctor{order:2}

@@ -21,7 +21,7 @@
     registration: 'registration', lab_staff: 'lab_staff', admin: 'admin',
   };
   const roleArt = kind => {
-    if (kind === 'all') return `<span class="role-team-art"><span class="team-orbit"></span><span class="team-orbit orbit-two"></span><img class="team-person team-person--nurse" src="assets/images/roles/er_nurse.png" alt=""><img class="team-person team-person--doctor" src="assets/images/roles/er_doctor.png" alt=""><img class="team-person team-person--head" src="assets/images/roles/er_head.png" alt=""><span class="team-caption">ER CARE TEAM</span></span>`;
+    if (kind === 'all') return `<span class="role-team-art"><span class="team-orbit"></span><span class="team-orbit orbit-two"></span><img class="team-person team-person--nurse" src="assets/images/roles/er_nurse.png" alt=""><img class="team-person team-person--doctor" src="assets/images/roles/er_doctor.png" alt=""><span class="team-caption">ER CARE TEAM</span></span>`;
     const poster = ROLE_POSTER[kind] || 'er_nurse';
     if (ROLE_VIDEO[kind]) return `<video class="role-portrait role-motion-video" data-motion-role="${kind}" src="${ROLE_VIDEO[kind]}" poster="assets/videos/roles/${kind}-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="role-scene-tag"><i></i>${kind === 'er_nurse' ? 'ER NURSING TEAM' : 'ER · CLINICAL CARE'}</span><span class="role-scene-glint" aria-hidden="true"></span>`;
     return `<img class="role-portrait role-portrait-photo" src="assets/images/roles/${poster}.png" alt="" loading="lazy">`;
