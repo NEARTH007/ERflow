@@ -85,13 +85,17 @@
       let d = `M0 ${base}`, x = 0, n = 0; peaks = [];
       // ปกติเต้นสม่ำเสมอ · บางรอบมีช่วงรัวถี่ (แบบผู้ป่วยฉุกเฉิน) · บางจังหวะยอดพุ่งสูง
       const burstAt = Math.random() < 0.6 ? Math.floor(rnd(1, 4)) : -1, burstLen = Math.floor(rnd(4, 6));
-      const bigs = [Math.floor(rnd(0, 3)), Math.floor(rnd(5, 9))]; // ทุกรอบมียอดสูงอย่างน้อย 1–2 จังหวะ
+      let bigCount = 0;
       while (x < W + 60) {
         const fast = burstAt >= 0 && n >= burstAt && n < burstAt + burstLen;
         const gap = fast ? 14 : 80;
         d += ` h${gap}`; x += gap;
         if (!fast) { d += ' q8 -6 16 0 h12'; x += 28; }                       // คลื่น P (ช่วงรัวไม่มี)
-        const big = !fast && (bigs.includes(n) || Math.random() < 0.12), r = big ? Math.round(rnd(75, 112)) : fast ? 26 : 30; // ยอดสูงพุ่งเข้าไปในหัวเว็บ
+        // ยอดสูงพุ่งเข้าไปในหัวเว็บ: เฉพาะฝั่งขวา (ฝั่งภาพแอป) ไม่ไปใกล้ตัวหนังสือ/ปุ่มทางซ้าย · ทุกรอบมีอย่างน้อย 1 ยอด
+        const right = x > W * 0.52;
+        const big = !fast && right && (Math.random() < 0.3 || (bigCount === 0 && x > W * 0.78));
+        if (big) bigCount++;
+        const r = big ? Math.round(rnd(75, 112)) : fast ? 26 : 30;
         d += ` l4 4 l7 -${r + 4} l7 ${r + 10} l5 -10`;                          // QRS
         x += 11; peaks.push(x); x += 12;
         d += fast ? ' h6 q7 -5 14 0' : ' h20 q13 -9 26 0';                     // คลื่น T

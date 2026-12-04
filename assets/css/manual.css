@@ -1945,3 +1945,17 @@ details.faq>p{margin:0;padding:12px 16px 14px 50px;color:#3b5372}
 /* หัวบทเตี้ยลง ปุ่มพิมพ์เล็กลง */
 .ch-hero{padding-top:26px!important;padding-bottom:24px!important}
 .ch-hero .actions .btn,.ch-hero .actions button,.ch-hero .actions a{padding:5px 12px;font-size:12.5px}
+
+/* เส้นชีพจร: ไม่มีรอยค้าง เห็นเฉพาะตอนวิ่ง · เส้นวิ่งหนาและสว่างขึ้น */
+.ecg-line .trace{display:none}
+.ecg-line .t3{stroke-opacity:.35;stroke-width:1.8}
+.ecg-line .t2{stroke-opacity:.85;stroke-width:2.3}
+.ecg-line .t1{stroke-width:2.9;filter:drop-shadow(0 0 5px rgba(120,220,255,1)) drop-shadow(0 0 2px rgba(20,90,190,.5))}
+.ecg-line .hd{r:3.4}
+
+/* เส้นชีพจร: ลดความเข้มลง */
+.ecg-line svg{opacity:.8}
+.ecg-line .t3{stroke-opacity:.22;stroke-width:1.5}
+.ecg-line .t2{stroke-opacity:.55;stroke-width:1.8}
+.ecg-line .t1{stroke-width:2.1;filter:drop-shadow(0 0 3px rgba(120,220,255,.7))}
+.ecg-line .hd{r:2.8}
