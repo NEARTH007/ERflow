@@ -98,7 +98,7 @@
     const frame = tab.parentElement;
     const fit = () => {
       const w = frame.clientWidth, base = w >= 760 ? 1060 : 760, h = w >= 760 ? 500 : 472;
-      tab.style.width = base + 'px'; tab.style.height = h + 'px';
+      tab.style.width = base + 'px'; tab.style.height = h + 'px'; tab.classList.toggle('narrow', base < 1060);
       tab.style.transform = `scale(${w / base})`; frame.style.height = (h * w / base) + 'px';
     };
     fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(frame); else addEventListener('resize', fit);
@@ -140,12 +140,86 @@
       setTimeout(type, 1400);
     }
     // สาธิตอัตโนมัติ: ผู้ป่วยใหม่เข้ามา → เคอร์เซอร์กดคัดแยก → การ์ดเปลี่ยนสีตาม ESI → แจ้งเตือน
-    const toast = $('#heroToast'), txt = $('#heroToastTxt');
-    const showToast = m => { txt.textContent = m; toast.classList.remove('show'); void toast.offsetWidth; toast.classList.add('show'); };
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    // แจ้งเตือนแบบแอปจริง: ถึงรอบสังเกตอาการ → กด "บันทึกรอบ" → บันทึกสำเร็จ
+    const toast = $('#heroToast');
+    const beds = [['MM102', 'น.ส. สมใจ ตัวอย่าง', 'f2', 15, 3, 4], ['OBS 3', 'นาย บุญมี สมมติ', 'm1', 30, 2, 4], ['MM105', 'นาง มาลี ทดลอง', 'f3', 15, 4, 4]];
+    let ai = 0;
+    const hhmm = (add = 0) => new Date(Date.now() + add * 60000).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
+    // หน้า "สังเกตอาการ" ในแท็บเล็ตจำลอง (เปิดเมื่อกด "บันทึกรอบ")
+    const VITALS = [['ความดันโลหิต', '124/78 mmHg'], ['อัตราการเต้นหัวใจ', '88 ครั้ง/นาที'], ['การหายใจ', '20 ครั้ง/นาที'], ['อุณหภูมิ', '37.2 °C'], ['ออกซิเจนในเลือด', '98 %']];
+    const obs = document.createElement('div'); obs.className = 'tp-obs';
+    obs.innerHTML = `
+      <div class="ob-bar"><span class="ob-back">‹ ภาพรวม</span><span class="tp-av ob-av"><i></i></span>
+        <div class="ob-who"><b class="ob-name"></b><small class="ob-meta"></small></div>
+        <span class="ob-chip o">ESI 3 · Urgent</span><span class="ob-chip y">Pain 4/10</span><span class="ob-send">บันทึกส่งต่อ</span></div>
+      <div class="ob-body">
+        <div class="tp-rail ob-rail"><span><i class="ic-list"></i>ซักประวัติ</span><span><i class="ic-plus"></i>คำสั่งแพทย์</span><span><i class="ic-grid"></i>กิจกรรม</span><span><i class="ic-out"></i>Lab/X-Ray</span><span class="on"><i class="ic-eye"></i>Observe</span></div>
+        <div class="ob-left">
+          <div class="ob-card"><h6>ข้อมูลการรับเข้า</h6><dl><dt>เริ่มสังเกตอาการ</dt><dd class="ob-start"></dd><dt>เตียง</dt><dd class="ob-bed"></dd><dt>แพทย์ผู้สั่ง</dt><dd>แพทย์ ทดสอบ</dd></dl></div>
+          <div class="ob-card"><div class="ob-ph"><span class="ob-clock"></span><div><b class="ob-title"></b><small class="ob-every"></small></div></div><div class="ob-tl"></div></div>
+        </div>
+        <div class="ob-right"><small class="ob-crumb">กิจกรรมพยาบาล / <b class="ob-title"></b></small>
+          <div class="ob-form"><h6 class="ob-title"></h6><small>เวลาที่ทำ และผลการสังเกตอาการครั้งนี้</small>
+            <div class="ob-row"><span>เวลาที่ทำ</span><b class="ob-time"></b></div>
+            ${VITALS.map(v => `<div class="ob-row" data-v="${v[1]}"><span>${v[0]}</span><b>ยังไม่วัด</b></div>`).join('')}
+          </div>
+          <div class="ob-btn">บันทึก</div>
+        </div>
+      </div>
+      <div class="ob-ok"><span>✓</span><b class="ob-okt"></b></div>`;
+    tab.appendChild(obs);
+    if (toast) tab.appendChild(toast); // กล่องแจ้งเตือนอยู่ในภาพจำลองเหมือนส่วนอื่น
+    const setObs = (bed, who, av, every, r, all) => {
+      $('.ob-name', obs).textContent = who; $('.ob-meta', obs).textContent = `เตียง ${bed} · HN 0008886${14 + r}`;
+      $('.ob-av', obs).className = 'tp-av ob-av ' + av;
+      $('.ob-start', obs).textContent = hhmm(-(r - 1) * every - 3); $('.ob-bed', obs).textContent = bed;
+      $$('.ob-title', obs).forEach(e => { e.textContent = `วัดสัญญาณชีพทุก ${every} นาที`; });
+      $('.ob-every', obs).textContent = `ทุก ${every} นาที · ${all} รอบ · สัญญาณชีพ`;
+      $('.ob-time', obs).textContent = hhmm();
+      $('.ob-tl', obs).innerHTML = Array.from({ length: all }, (_, k) => {
+        const st = k + 1 < r ? 'done' : k + 1 === r ? 'now' : 'next';
+        return `<div class="ob-node s-${st}"><i></i><b>${hhmm((k + 1 - r) * every)}</b><small>${st === 'now' ? 'ถึงเวลาแล้ว' : st === 'done' ? 'พยาบาล ทดสอบ' : 'ครั้งที่ ' + (k + 1)}</small></div>`;
+      }).join('');
+      $$('.ob-row[data-v]', obs).forEach(e => { e.classList.remove('set'); $('b', e).textContent = 'ยังไม่วัด'; });
+      $('.ob-okt', obs).textContent = `บันทึกรอบที่ ${r}/${all} แล้ว`;
+      obs.classList.remove('saved'); $('.ob-btn', obs).textContent = 'บันทึก';
+    };
+    const openObs = async (r, every) => {
+      tab.classList.add('obs-on'); await sleep(1100);
+      for (const row of $$('.ob-row[data-v]', obs)) {
+        moveTo(row, row.offsetWidth - 70, row.offsetHeight / 2); await sleep(520);
+        tap(); row.classList.add('set'); $('b', row).textContent = row.dataset.v; await sleep(260);
+      }
+      const btn = $('.ob-btn', obs);
+      moveTo(btn, btn.offsetWidth / 2, btn.offsetHeight / 2); await sleep(650);
+      tap(); btn.classList.add('press'); await sleep(250); btn.classList.remove('press');
+      const node = $$('.ob-node', obs)[r - 1];
+      if (node) { node.className = 'ob-node s-done'; $('small', node).textContent = 'พยาบาล ทดสอบ'; }
+      const nx = $$('.ob-node', obs)[r];
+      if (nx) { nx.className = 'ob-node s-soon'; $('small', nx).textContent = `อีก ${every} นาที`; }
+      btn.textContent = '✓ ' + $('.ob-okt', obs).textContent; obs.classList.add('saved'); await sleep(1900);
+      // ตัดกลับหน้าภาพรวม เริ่มสาธิตรอบใหม่
+      tab.classList.remove('obs-on'); cursor.style.transform = 'translate(720px,430px)'; await sleep(800);
+    };
+    // แจ้งเตือน: สลับกัน ① กด "บันทึกรอบ" → เข้าหน้าสังเกตอาการ ② กด "อีก 5 นาที" → ปิดไปเฉย ๆ
+    const showAlert = async () => {
+      if (!toast) return;
+      const [bed, who, av, every, r, all] = beds[ai % beds.length], save = ai % 2 === 0; ai++;
+      $('#alTime').textContent = hhmm();
+      $('#alWho').textContent = `เตียง ${bed} · ${who}`;
+      $('#alSub').textContent = `วัดสัญญาณชีพทุก ${every} นาที · รอบที่ ${r}/${all}`;
+      setObs(bed, who, av, every, r, all);
+      toast.classList.remove('press', 'snz'); toast.classList.add('show');
+      await sleep(2400);
+      toast.classList.add(save ? 'press' : 'snz'); await sleep(420);
+      toast.classList.remove('show');
+      if (save) await openObs(r, every); else await sleep(900);
+    };
     const cursor = document.createElement('div'); cursor.className = 'tp-cursor'; tab.appendChild(cursor);
     const offs = el => { let x = 0, y = 0; while (el && el !== tab) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return { x, y }; };
     const moveTo = (el, dx, dy) => { const o = offs(el); cursor.style.transform = `translate(${o.x + dx}px,${o.y + dy}px)`; };
-    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const tap = () => { cursor.classList.remove('click'); void cursor.offsetWidth; cursor.classList.add('click'); };
     const names = ['นาย ก้องภพ สมมติ', 'น.ส. ฟ้าใส ตัวอย่าง', 'นาง มาลี ทดลอง', 'นาย ธนา จำลอง', 'ด.ญ. ใบเตย สมมติ'];
     const vits = [['BP 138/88', 3, 'o', 'Urgent'], ['HR 118', 2, 'o', 'Urgent'], ['BT 38.2', 4, 'g', 'Less Urgent'], ['SpO2 96%', 3, 'o', 'Urgent']];
     const groups = $$('.tp-group', tab);
@@ -164,7 +238,6 @@
         wrap.prepend(c);
         while (wrap.children.length > 3) wrap.lastElementChild.remove();
         cnt = cnt >= 16 ? 12 : cnt + 1; $('#tpCount').textContent = cnt; $('#tpWait').textContent = cnt;
-        showToast(`ผู้ป่วยใหม่ QN ${qn} · รอคัดกรอง`);
         await sleep(1100);
         moveTo(c, 150, 70); await sleep(950);
         cursor.classList.remove('click'); void cursor.offsetWidth; cursor.classList.add('click');
@@ -173,11 +246,11 @@
         $('.tp-vit b', c).textContent = v[0];
         $('.tp-body > small', c).textContent = 'ฉุกเฉิน ผู้ป่วยตรวจโรคทั่วไป';
         const tagB = $('.tp-tag b', g); tagB.textContent = wrap.children.length;
-        showToast(`QN ${qn} คัดแยกแล้ว · ESI ${v[1]} ${v[3]}`);
         await sleep(900); c.classList.remove('pick');
         cursor.style.transform = 'translate(720px,430px)';
         qn++;
-        await sleep(3600);
+        await sleep(1400);
+        if (n % 2 === 1) await showAlert(); else await sleep(2200);
       }
     };
     setTimeout(run, 1800);

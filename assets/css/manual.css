@@ -1542,3 +1542,100 @@ details.faq>p{margin:0;padding:12px 16px 14px 50px;color:#3b5372}
 .map-pin,.map-pin[class]{width:24px;height:24px}
 .map-pin span{font-size:12px!important;box-shadow:0 0 0 2px var(--accent),0 4px 10px rgba(20,93,168,.3)!important}
 @media(max-width:720px){.map-pin,.map-pin[class]{width:20px;height:20px}.map-pin span{font-size:11px!important}}
+
+/* =================== หัวเว็บ: แจ้งเตือน "ถึงรอบสังเกตอาการ" แบบแอปจริง =================== */
+.fx-alert,.fx-alert[class]{display:block;width:300px;padding:12px 14px 12px;border-radius:16px;background:linear-gradient(160deg,#ec4a43,#d8302e);color:#fff;box-shadow:0 22px 40px rgba(120,10,10,.35),0 0 0 1px rgba(255,255,255,.18) inset;opacity:0;translate:0 -14px;scale:.96;transition:opacity .35s ease,translate .45s cubic-bezier(.2,1.2,.4,1),scale .45s cubic-bezier(.2,1.2,.4,1);pointer-events:none;animation:none}
+.fx-alert.show{opacity:1;translate:0 0;scale:1}
+.al-top{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;opacity:.95}
+.al-ic{display:grid;place-items:center;width:18px;height:18px}.al-ic svg{width:17px;height:17px}
+.fx-alert.show .al-ic{animation:alRing 1s ease 2}
+@keyframes alRing{0%,100%{rotate:0deg}20%{rotate:-16deg}40%{rotate:14deg}60%{rotate:-10deg}80%{rotate:6deg}}
+.fx-alert .al-top b{font-size:11.5px;font-weight:700;margin-left:2px}
+.al-x{margin-left:auto;font-style:normal;font-size:12px;opacity:.8}
+.fx-alert .al-who{display:block;margin:7px 0 2px;font-size:14px;font-weight:800;letter-spacing:.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx-alert .al-sub{display:block;font-size:11px;opacity:.88}
+.al-btns{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+.al-btns span{padding:6px 13px;border-radius:999px;font-size:11.5px;font-weight:700;transition:transform .15s,box-shadow .15s}
+.al-snooze{border:1.5px solid rgba(255,255,255,.75)}
+.al-save{background:#fff;color:#d42a2d;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.fx-alert.press .al-save{transform:scale(.9);box-shadow:0 0 0 6px rgba(255,255,255,.35)}
+.al-done{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:inherit;background:linear-gradient(160deg,#1fa866,#13874f);font-size:14px;opacity:0;transition:opacity .3s}
+.fx-alert .al-done b{font-size:14px}
+.al-done span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;color:#13874f;font-weight:900}
+.fx-alert.done .al-done{opacity:1}
+@media(prefers-reduced-motion:reduce){.fx-alert{display:none!important}}
+
+/* แจ้งเตือนอยู่บนสุดของภาพจำลอง ไม่เอียง ไม่โดนชั้นไล่สีทับ */
+.hx>.fx-alert,.hx>.fx-alert[class]{position:absolute;z-index:8;top:22px;right:26px;left:auto;bottom:auto;transform:none}
+@media(min-width:1101px) and (max-width:1360px){.hx>.fx-alert[class]{width:262px;padding:10px 12px;right:18px;top:18px}.fx-alert .al-who{font-size:13px}}
+@media(max-width:1100px){.hx>.fx-alert[class]{display:none}}
+
+/* =================== แท็บเล็ตจำลอง: หน้า "สังเกตอาการ" (หลังกดบันทึกรอบ) =================== */
+.tp-obs{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;background:#eef1f8;opacity:0;translate:60px 0;pointer-events:none;transition:opacity .4s ease,translate .5s cubic-bezier(.2,.8,.2,1)}
+.tab-scale.obs-on .tp-obs{opacity:1;translate:0 0}
+.tab-scale.obs-on .tp-cursor{transition:transform .5s cubic-bezier(.45,.05,.25,1),scale .15s}
+.ob-bar{display:flex;align-items:center;gap:8px;height:46px;flex:none;padding:0 12px;background:#fff;border-bottom:1px solid #e3e8f2}
+.ob-back{padding:5px 10px;border:1px solid #d9e0ec;border-radius:999px;font-weight:700;font-size:10.5px;color:#14213d}
+.tp-av.ob-av{position:relative;right:auto;top:auto;flex:none;width:30px;height:30px;border-width:2px}
+.ob-who{min-width:0;display:flex;flex-direction:column}
+.ob-who b{font-size:12.5px;white-space:nowrap}.ob-who small{font-size:9px;color:#6b7591}
+.ob-chip{flex:none;padding:3px 8px;border-radius:7px;font-size:9.5px;font-weight:700}
+.ob-chip.o{background:#f39a1e;color:#fff}.ob-chip.y{background:#fdf0d5;color:#8a5a00}
+.ob-send{margin-left:auto;flex:none;padding:7px 12px;border-radius:999px;background:#0b2a8f;color:#fff;font-weight:700;font-size:10.5px}
+.ob-body{flex:1;min-height:0;display:grid;grid-template-columns:62px 1.05fr 1fr;gap:10px;padding:0 10px 0 0}
+.ob-rail{padding-top:10px}
+.ob-left,.ob-right{display:flex;flex-direction:column;gap:8px;padding-top:10px;min-width:0}
+.ob-card,.ob-form{background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 1px 3px rgba(20,40,90,.06)}
+.ob-card h6,.ob-form h6{margin:0 0 6px;font-size:12px;font-weight:800;color:#14213d}
+.ob-card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:10px}
+.ob-card dt{color:#6b7591}.ob-card dd{margin:0;font-weight:700}
+.ob-ph{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.ob-ph b{display:block;color:#0b2a8f;font-size:11.5px}.ob-ph small{font-size:9px;color:#6b7591}
+.ob-clock{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid #9aa6c0;position:relative}
+.ob-clock::after{content:"";position:absolute;left:9px;top:4px;width:4px;height:6px;border-left:2px solid #9aa6c0;border-bottom:2px solid #9aa6c0}
+.ob-tl{position:relative;display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.ob-tl::before{content:"";position:absolute;left:6%;right:6%;top:9px;height:18px;margin-top:-9px;border-radius:999px;background:#eef1f8}
+.ob-node{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px}
+.ob-node i{width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid #c9d1e2;margin-bottom:4px;transition:all .3s}
+.ob-node b{font-size:10px}.ob-node small{font-size:8.5px;color:#6b7591}
+.ob-node.s-now i{width:24px;height:24px;margin:-3px 0 1px;border:0;background:#2f5ed8;box-shadow:0 0 0 4px rgba(47,94,216,.2)}
+.ob-node.s-now b,.ob-node.s-now small{color:#e5243b}
+.ob-node.s-done i{border:0;background:#1fa866 no-repeat center/10px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.5 2.5L10 3.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.ob-node.s-done small{color:#13874f}
+.ob-crumb{font-size:9.5px;color:#6b7591}.ob-crumb b{color:#14213d}
+.ob-form>small{display:block;font-size:9px;color:#6b7591;margin:-4px 0 4px}
+.ob-row{display:flex;justify-content:space-between;align-items:center;padding:6px 2px;border-bottom:1px solid #edf0f6;font-size:10.5px;transition:background .3s}
+.ob-row:last-child{border-bottom:0}
+.ob-row b{color:#9aa3b8;font-weight:600}.ob-row b::after{content:"  ›";color:#9aa3b8}
+.ob-row:first-of-type b{color:#14213d;font-weight:700}
+.ob-row.set{background:#eef6ff}.ob-row.set b{color:#0b2a8f;font-weight:800}
+.ob-btn{margin-top:auto;margin-bottom:12px;padding:9px;border-radius:999px;background:#0b2a8f;color:#fff;text-align:center;font-weight:800;font-size:12px;transition:transform .15s}
+.ob-btn.press{transform:scale(.95)}
+.ob-ok{position:absolute;left:50%;top:58px;display:flex;align-items:center;gap:8px;padding:8px 16px 8px 8px;border-radius:999px;background:#1fa866;color:#fff;font-size:12px;box-shadow:0 10px 24px rgba(19,135,79,.35);opacity:0;translate:-50% -10px;transition:opacity .3s,translate .4s cubic-bezier(.2,1.3,.4,1)}
+.ob-ok span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;color:#13874f;font-weight:900}
+.tp-obs.saved .ob-ok{opacity:1;translate:-50% 0}
+.fx-alert.snz .al-snooze{transform:scale(.9);background:rgba(255,255,255,.22);box-shadow:0 0 0 6px rgba(255,255,255,.25)}
+
+/* จัดหน้าสังเกตอาการให้อยู่ในส่วนที่มองเห็นของภาพจำลอง (ขอบขวา/ล่างถูกตัด) */
+.ob-body{grid-template-columns:62px 290px 300px;padding:0}
+.ob-btn{margin-top:2px;margin-bottom:0}
+.ob-ok{left:400px;top:62px;translate:0 -10px}
+.tp-obs.saved .ob-ok{translate:0 0}
+.ob-send,.ob-chip.y{display:none}
+.tab-scale.narrow .ob-body{grid-template-columns:62px 205px 255px;gap:8px}
+.tab-scale.narrow .ob-left .ob-card:first-child{display:none}
+.tab-scale.narrow .ob-ok{left:250px}
+.tab-scale.narrow .ob-node b{font-size:9px}
+
+.ob-ok{display:none}
+.ob-btn{transition:transform .15s,background .3s}
+.tp-obs.saved .ob-btn{background:#1fa866;box-shadow:0 0 0 5px rgba(31,168,102,.22)}
+
+/* แจ้งเตือนอยู่ในแท็บเล็ตจำลอง (เอียง/จางไปพร้อมภาพพื้นหลัง) ตำแหน่งบนสุดของพื้นที่หลักเหมือนแอปจริง */
+.tab-scale>.fx-alert,.tab-scale>.fx-alert[class]{position:absolute;z-index:12;left:300px;top:70px;right:auto;bottom:auto;width:330px;padding:12px 14px;transform:none;box-shadow:0 14px 28px rgba(150,20,20,.28)}
+.tab-scale.narrow>.fx-alert[class]{left:282px;width:262px}
+.tab-scale.narrow>.fx-alert .al-who{font-size:12.5px}
+@media(max-width:1100px){.tab-scale>.fx-alert[class]{display:none}}
+.ob-node.s-done b{color:#13874f}
+.ob-node.s-soon i{width:24px;height:24px;margin:-3px 0 1px;border:0;background:#2f5ed8;box-shadow:0 0 0 4px rgba(47,94,216,.2)}
+.ob-node.s-soon b,.ob-node.s-soon small{color:#2f5ed8}
