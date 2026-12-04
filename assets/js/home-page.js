@@ -121,6 +121,65 @@
       const req = () => { if (!raf) raf = requestAnimationFrame(apply); };
       hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width * 2 - 1; my = (e.clientY - r.top) / r.height * 2 - 1; hero.style.setProperty('--sx', (e.clientX - r.left) + 'px'); hero.style.setProperty('--sy', (e.clientY - r.top) + 'px'); hero.classList.add('lit'); req(); });
       hero.addEventListener('pointerleave', () => hero.classList.remove('lit'));
+      // เส้นชีพจรวิ่งเองแบบจอมอนิเตอร์: หางค่อย ๆ จาง + จุดหัวเรืองแสง + ป้าย HR เต้นตามจังหวะ
+      const NS = 'http://www.w3.org/2000/svg';
+      const pulse = document.createElementNS(NS, 'svg'); pulse.setAttribute('class', 'hx-pulse'); pulse.setAttribute('aria-hidden', 'true');
+      pulse.innerHTML = '<path class="trace"/><path class="t3"/><path class="t2"/><path class="t1"/><circle class="halo" r="11"/><circle class="hd" r="2.6"/>';
+      hero.appendChild(pulse);
+      const hr = document.createElement('div'); hr.className = 'hx-hr'; hr.setAttribute('aria-hidden', 'true');
+      hr.innerHTML = '<i>♥</i><span><small>HR</small><b>78</b></span><em>bpm</em>';
+      hero.appendChild(hr);
+      const tails = [['t3', 420], ['t2', 200], ['t1', 60]], BEAT = 250, QRS = 118;
+      let pAnims = [], pL = 1, pDur = 1, pSpan = 1, lastBeat = -1;
+      const drawPulse = () => {
+        const W = Math.max(200, pulse.clientWidth), H = 70, base = 44;
+        pulse.setAttribute('viewBox', `0 0 ${W} ${H}`);
+        let d = `M0 ${base}`, x = 0;
+        while (x < W + BEAT) { d += ' h78 q8 -7 16 0 h12 l4 5 l6 -30 l7 40 l5 -15 h20 q13 -11 26 0 h76'; x += BEAT; }
+        $$('path', pulse).forEach(p => p.setAttribute('d', d));
+        const ref = $('.t1', pulse); pL = ref.getTotalLength(); pSpan = pL + 420; pDur = pSpan / 0.2;
+        pAnims.forEach(a => a.cancel());
+        pAnims = tails.map(([c, len]) => {
+          const p = $('.' + c, pulse); p.style.strokeDasharray = `${len} ${pL + 900}`;
+          return p.animate([{ strokeDashoffset: len }, { strokeDashoffset: len - pSpan }], { duration: pDur, iterations: Infinity, easing: 'linear' });
+        });
+      };
+      drawPulse(); if (window.ResizeObserver) new ResizeObserver(drawPulse).observe(pulse);
+      const halo = $('.halo', pulse), hd = $('.hd', pulse), hrB = $('b', hr);
+      const tick = () => {
+        const an = pAnims[2];
+        if (an && an.currentTime != null) {
+          const sHead = ((an.currentTime % pDur) / pDur) * pSpan;
+          if (sHead <= pL) {
+            const pt = $('.t1', pulse).getPointAtLength(sHead);
+            [halo, hd].forEach(c => { c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); });
+            pulse.classList.add('run');
+            const k = Math.floor((pt.x - QRS) / BEAT);
+            if (pt.x >= QRS && k !== lastBeat) {
+              lastBeat = k;
+              hrB.textContent = 76 + Math.floor(Math.random() * 7);
+              hr.classList.remove('beat'); void hr.offsetWidth; hr.classList.add('beat');
+              pulse.classList.remove('beat'); void pulse.getBoundingClientRect(); pulse.classList.add('beat');
+            }
+          } else { pulse.classList.remove('run'); lastBeat = -1; }
+        }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      // คลิก/แตะที่หัวเว็บ: เส้นชีพจร ECG ขีดผ่านจุดที่กด + วงเต้น 2 จังหวะ (ตึก-ตัก)
+      hero.addEventListener('pointerdown', e => {
+        const r = hero.getBoundingClientRect(), x = (e.clientX - r.left) + 'px', y = (e.clientY - r.top) + 'px';
+        const beat = document.createElement('div'); beat.className = 'hx-beat';
+        beat.style.left = x; beat.style.top = y;
+        beat.innerHTML = '<i></i><i></i><svg viewBox="0 0 180 64" aria-hidden="true"><path class="u" d="M0 34h58l7-12 8 12h6l7 24 10-54 9 44 6-14h8l6 6h55"/><path d="M0 34h58l7-12 8 12h6l7 24 10-54 9 44 6-14h8l6 6h55"/></svg>';
+        hero.appendChild(beat); setTimeout(() => beat.remove(), 1300);
+        // วงคลื่นใหญ่กระจายออก (ใช้ร่วมกับเส้นชีพจร)
+        for (const d of [0, 130]) {
+          const rp = document.createElement('i'); rp.className = 'hx-ripple';
+          rp.style.left = x; rp.style.top = y; rp.style.animationDelay = d + 'ms';
+          hero.appendChild(rp); setTimeout(() => rp.remove(), 1000 + d);
+        }
+      });
       hero.addEventListener('pointerleave', () => { mx = my = 0; req(); });
       addEventListener('scroll', req, { passive: true }); apply();
     }
@@ -213,7 +272,7 @@
       tab.classList.add('pt-on'); await sleep(3000);
       const back = $('.ob-back', pt);
       moveTo(back, back.offsetWidth / 2, back.offsetHeight / 2); await sleep(700);
-      tap(); await sleep(250);
+      tap(back); await sleep(300);
       tab.classList.remove('pt-on'); await sleep(500);
     };
     if (toast) tab.appendChild(toast); // กล่องแจ้งเตือนอยู่ในภาพจำลองเหมือนส่วนอื่น
@@ -236,11 +295,11 @@
       tab.classList.add('obs-on'); await sleep(1100);
       for (const row of $$('.ob-row[data-v]', obs)) {
         moveTo(row, row.offsetWidth - 70, row.offsetHeight / 2); await sleep(520);
-        tap(); row.classList.add('set'); $('b', row).textContent = row.dataset.v; await sleep(260);
+        tap(row); row.classList.add('set'); $('b', row).textContent = row.dataset.v; await sleep(260);
       }
       const btn = $('.ob-btn', obs);
       moveTo(btn, btn.offsetWidth / 2, btn.offsetHeight / 2); await sleep(650);
-      tap(); btn.classList.add('press'); await sleep(250); btn.classList.remove('press');
+      tap(btn); btn.classList.add('press'); await sleep(250); btn.classList.remove('press');
       const node = $$('.ob-node', obs)[r - 1];
       if (node) { node.className = 'ob-node s-done'; $('small', node).textContent = 'พยาบาล ทดสอบ'; }
       const nx = $$('.ob-node', obs)[r];
@@ -258,15 +317,27 @@
       $('#alSub').textContent = `วัดสัญญาณชีพทุก ${every} นาที · รอบที่ ${r}/${all}`;
       setObs(bed, who, av, every, r, all);
       toast.classList.remove('press', 'snz'); toast.classList.add('show');
-      await sleep(2400);
-      toast.classList.add(save ? 'press' : 'snz'); await sleep(420);
+      await sleep(1700);
+      const ab = $(save ? '.al-save' : '.al-snooze', toast);
+      moveTo(ab, ab.offsetWidth / 2, ab.offsetHeight / 2); await sleep(800);
+      tap(ab); toast.classList.add(save ? 'press' : 'snz'); await sleep(450);
       toast.classList.remove('show');
       if (save) await openObs(r, every); else await sleep(900);
     };
     const cursor = document.createElement('div'); cursor.className = 'tp-cursor'; tab.appendChild(cursor);
     const offs = el => { let x = 0, y = 0; while (el && el !== tab) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return { x, y }; };
-    const moveTo = (el, dx, dy) => { const o = offs(el); cursor.style.transform = `translate(${o.x + dx}px,${o.y + dy}px)`; };
-    const tap = () => { cursor.classList.remove('click'); void cursor.offsetWidth; cursor.classList.add('click'); };
+    let cx = 720, cy = 430;
+    const moveTo = (el, dx, dy) => { const o = offs(el); cx = o.x + dx; cy = o.y + dy; cursor.style.transform = `translate(${cx}px,${cy}px)`; };
+    // เอฟเฟกต์ตอนแตะ: จุดแตะยุบ + วงคลื่นกระจาย + ของที่ถูกแตะยุบ/เข้มขึ้นแวบหนึ่ง
+    const tap = el => {
+      cursor.classList.remove('click'); void cursor.offsetWidth; cursor.classList.add('click');
+      for (const d of [0, 120]) {
+        const rp = document.createElement('i'); rp.className = 'tp-ripple';
+        rp.style.left = cx + 'px'; rp.style.top = cy + 'px'; rp.style.animationDelay = d + 'ms';
+        tab.appendChild(rp); setTimeout(() => rp.remove(), 900 + d);
+      }
+      if (el) { el.classList.remove('tapped'); void el.offsetWidth; el.classList.add('tapped'); setTimeout(() => el.classList.remove('tapped'), 400); }
+    };
     const names = ['นาย ก้องภพ สมมติ', 'น.ส. ฟ้าใส ตัวอย่าง', 'นาง มาลี ทดลอง', 'นาย ธนา จำลอง', 'ด.ญ. ใบเตย สมมติ'];
     const vits = [['BP 138/88', 3, 'o', 'Urgent'], ['HR 118', 2, 'o', 'Urgent'], ['BT 38.2', 4, 'g', 'Less Urgent'], ['SpO2 96%', 3, 'o', 'Urgent']];
     const groups = $$('.tp-group', tab);
@@ -287,7 +358,7 @@
         cnt = cnt >= 16 ? 12 : cnt + 1; $('#tpCount').textContent = cnt; $('#tpWait').textContent = cnt;
         await sleep(1100);
         moveTo(c, 150, 70); await sleep(950);
-        cursor.classList.remove('click'); void cursor.offsetWidth; cursor.classList.add('click');
+        tap(c);
         c.classList.add('pick'); await sleep(450);
         c.classList.remove('esi-n'); c.classList.add('esi-' + v[2]);
         $('.tp-vit b', c).textContent = v[0];
