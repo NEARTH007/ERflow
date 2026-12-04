@@ -17,10 +17,11 @@
   M.heroBackdrop($('#heroCanvas'));
 
   if (!meta) { renderMissing('ไม่พบบทนี้ในสารบัญ (data/manifest.js)'); return; }
-  document.title = `${meta.title} · คู่มือการใช้งานระบบห้องฉุกเฉิน (ER)`;
+  document.title = `${meta.title} · HOSxP ER`;
   $('#pageTitle').textContent = meta.title;
   $('#crumb').innerHTML = `<a class="crumb-home" href="index.html"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3.5 10.6 12 3.8l8.5 6.8V20a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linejoin=\"round\"/></svg>หน้าแรก</a><span class="crumb-sep">›</span>${esc((M.GROUPS.find(g => g.id === meta.group) || {}).title || '')} · บทที่ ${meta.num}`;
   renderPrevNext();
+  renderHeroMeta();
 
   // โหลดข้อมูลบท
   const s = document.createElement('script');
@@ -33,22 +34,54 @@
   function renderMissing(msg) {
     $('#summary').textContent = meta ? meta.summary : '';
     $('#player').remove();
-    $('#article').innerHTML = `<div class="callout note"><strong>หัวข้อนี้อยู่ในโครงคู่มือ ER แล้ว</strong>
-      <p>${esc(msg || 'รายละเอียดของบทนี้จะเติมเมื่อได้รับข้อมูลจากหน้างาน')}</p></div>
-      <h2 id="draft-status">สถานะเนื้อหา</h2><p>ยังไม่ได้ยืนยันชื่อเมนู หน้าจอ และลำดับการทำงานจริงสำหรับหัวข้อนี้</p>
-      <h2 id="needed-info">ข้อมูลที่ช่วยเติมบทนี้</h2><ul>
-        <li>ภาพหน้าจอจริง พร้อมชี้ตำแหน่งปุ่มหรือฟิลด์</li>
-        <li>ลำดับขั้นตอนและบทบาทผู้ใช้งาน</li>
-        <li>สถานะที่ควรเห็นหลังบันทึก และกรณีที่พบบ่อย</li>
-        <li>คลิปสาธิตหรือข้อความที่ต้องการให้แสดงในคู่มือ (ถ้ามี)</li></ul>`;
+    if ($('#heroPlay')) $('#heroPlay').hidden = true;
+    if (!meta) { $('#article').innerHTML = `<div class="callout note"><strong>ไม่พบบทนี้</strong><p>${esc(msg || '')}</p></div>`; buildTOC(); return; }
+    const g = M.GROUPS.find(x => x.id === meta.group) || { title: '' };
+    const gi = Math.max(0, M.GROUPS.findIndex(x => x.id === meta.group)) % 7;
+    const ready = (M.READY || []).map(chapterById).filter(Boolean);
+    const sameGroup = ready.filter(c => c.group === meta.group && c.id !== meta.id);
+    const suggest = (sameGroup.length ? sameGroup : ready).slice(0, 3);
+    const done = ready.length, total = M.CHAPTERS.length;
+    $('#article').innerHTML = `
+      <section class="draft-card">
+        <div class="dc-body">
+          <span class="dc-tag">○ กำลังจัดทำ</span>
+          <h2 id="draft-status">บทนี้กำลังจัดทำ</h2>
+          <p>${esc(msg || 'ทีมงานกำลังรวบรวมภาพหน้าจอและขั้นตอนจากหน้างานจริง เมื่อเนื้อหาพร้อมจะขึ้นในหน้านี้ทันที')}</p>
+          <div class="dc-prog"><span>ความคืบหน้าคู่มือทั้งหมด</span><b>${done}/${total} บท</b><i><em style="width:${Math.round(done / total * 100)}%"></em></i></div>
+        </div>
+      </section>
+      <h2 id="will-cover"><span class="h2-n" aria-hidden="true">01</span>บทนี้จะสอนอะไร</h2>
+      <ul class="dc-list">
+        <li><b>${esc(meta.title)}</b> — ${esc(meta.summary)}</li>
+        <li>ขั้นตอนการกดทีละจุด พร้อมภาพหน้าจอแอปและจุดที่ต้องแตะ</li>
+        <li>สิ่งที่ควรเห็นหลังบันทึก และวิธีแก้เมื่อเจอปัญหาที่พบบ่อย</li>
+      </ul>
+      ${suggest.length ? `<h2 id="read-now"><span class="h2-n" aria-hidden="true">02</span>อ่านบทที่พร้อมแล้วไปก่อน</h2>
+      <ul class="more-links">${suggest.map(c => `<li data-roles="${c.roles.join(' ')}"><a href="${chapterUrl(c.id)}"><span class="ml-n">บทที่ ${c.num}</span><strong>${esc(c.title)}</strong><small>${esc(c.summary)}</small><em class="ok">พร้อมใช้</em></a></li>`).join('')}</ul>` : ''}
+      <div class="dc-actions"><a class="dc-btn" href="index.html">← กลับหน้าแรก</a><a class="dc-btn ghost" href="index.html#tocTitle">ดูสารบัญทั้งหมด</a></div>`;
     buildTOC();
+  }
+
+  function renderHeroMeta() {
+    const g = M.GROUPS.find(x => x.id === meta.group) || { title: '' };
+    const gi = Math.max(0, M.GROUPS.findIndex(x => x.id === meta.group)) % 7;
+    const ready = (M.READY || []).includes(meta.id);
+    const EXTRA = { er_head: 'หัวหน้า ER', admin: 'ผู้ดูแลระบบ', registration: 'เจ้าหน้าที่ลงทะเบียน', lab_staff: 'ห้องปฏิบัติการ' };
+    const roleNames = meta.roles.includes('all') ? ['ทุกบทบาท'] : [...new Set(meta.roles.map(r => (M.ROLES.find(x => x.id === r) || {}).name || EXTRA[r] || r))];
+    $('#chMeta').innerHTML = `<span class="cm-chip cm-status ${ready ? 'ok' : 'draft'}">${ready ? '● พร้อมใช้' : '○ กำลังจัดทำ'}</span>` +
+      `<span class="cm-chip"><i>สำหรับ</i>${roleNames.map(esc).join(' · ')}</span>`;
+    const img = (M.CHAPTER_IMG || {})[meta.id];
+    $('#chArt').innerHTML = img
+      ? `<img src="${img}" alt="" class="${/er-flow-map/.test(img) ? 'contain' : ''}">`
+      : `<span class="ch-auto g${gi}"><i>${(M.GROUP_SVG || {})[meta.group] || ''}</i><b>บทที่ ${meta.num}</b><small>${esc(g.title)}</small></span>`;
   }
 
   function renderPrevNext() {
     const i = M.CHAPTERS.findIndex(c => c.id === id), prev = M.CHAPTERS[i - 1], next = M.CHAPTERS[i + 1];
     $('#prevNext').innerHTML =
-      (prev ? `<a class="pn prev" href="${chapterUrl(prev.id)}"><small>บทก่อนหน้า</small>${esc(prev.title)}</a>` : '<span></span>') +
-      (next ? `<a class="pn next" href="${chapterUrl(next.id)}"><small>บทถัดไป</small>${esc(next.title)}</a>` : '<span></span>');
+      (prev ? `<a class="pn prev" href="${chapterUrl(prev.id)}"><span class="pn-arr" aria-hidden="true">←</span><span class="pn-t"><small>บทก่อนหน้า · บทที่ ${prev.num}</small>${esc(prev.title)}</span></a>` : '<span></span>') +
+      (next ? `<a class="pn next" href="${chapterUrl(next.id)}"><span class="pn-t"><small>บทถัดไป · บทที่ ${next.num}</small>${esc(next.title)}</span><span class="pn-arr" aria-hidden="true">→</span></a>` : '<span></span>');
   }
 
   function render(data) {
@@ -71,7 +104,7 @@
         return `<figure${roleAttr(b)}><button class="fig-btn" type="button" data-lb="${b.segment}" aria-label="ขยายภาพ: ${esc(b.caption || '')}"><canvas data-still="${b.segment}"></canvas></button><figcaption>${md(b.caption || '')}</figcaption></figure>`;
       },
       faq: b => b.items.map(it => `<div class="faq-wrap"${roleAttr(it)}><details class="faq"><summary>${esc(it.q)}</summary><p>${md(it.a)}</p></details></div>`).join(''),
-      links: b => `<ul class="more-links">${b.items.map(cid => { const c = chapterById(cid); return c ? `<li data-roles="${c.roles.join(' ')}"><a href="${chapterUrl(c.id)}">${esc(c.title)}</a> <small>${esc(c.summary)}</small></li>` : ''; }).join('')}</ul>`,
+      links: b => `<ul class="more-links">${b.items.map(cid => { const c = chapterById(cid); if (!c) return ''; const ok = (M.READY || []).includes(c.id); return `<li data-roles="${c.roles.join(' ')}"><a href="${chapterUrl(c.id)}"><span class="ml-n">บทที่ ${c.num}</span><strong>${esc(c.title)}</strong><small>${esc(c.summary)}</small><em class="${ok ? 'ok' : ''}">${ok ? 'พร้อมใช้' : 'กำลังจัดทำ'}</em></a></li>`; }).join('')}</ul>`,
       flow: () => SEGS.length ? `<div class="flow" aria-label="แผนภาพเส้นทาง">${SEGS.map((sg, k) => (k ? '<span class="arr" aria-hidden="true">→</span>' : '') +
         `<button type="button" data-seek="${sg.i}" title="ไปที่ ${fmt(sg.start)}">${esc(sg.label)}</button>`).join('')}</div>` : '',
       steps: () => SEGS.map(sg => `
@@ -92,7 +125,7 @@
     function link(cid) { const c = chapterById(cid); return c ? `<a href="${chapterUrl(cid)}">${esc(c.title)}</a>` : esc(cid); }
 
     art.innerHTML = `<div class="role-banner" id="roleBanner" role="status"></div>${where}` + data.sections.map(sec =>
-      `<h2 id="${esc(sec.id)}">${esc(sec.title)}</h2>` + sec.blocks.map(b => (R[b.type] || (() => `<!-- unknown block: ${esc(b.type)} -->`))(b)).join('')).join('');
+      `<h2 id="${esc(sec.id)}"><span class="h2-n" aria-hidden="true">${String(data.sections.indexOf(sec) + 1).padStart(2, '0')}</span>${esc(sec.title)}</h2>` + sec.blocks.map(b => (R[b.type] || (() => `<!-- unknown block: ${esc(b.type)} -->`))(b)).join('')).join('');
 
     /* ---------- ภาพนิ่ง (lazy) ---------- */
     if (player) {
@@ -196,7 +229,7 @@
   let tocIO;
   function buildTOC() {
     const hs = $$('#article h2[id]');
-    $('#toc').innerHTML = hs.map(h => `<a href="#${esc(h.id)}" data-id="${esc(h.id)}">${esc(h.textContent)}</a>`).join('');
+    $('#toc').innerHTML = hs.map(h => { const n = h.querySelector('.h2-n'); const t = h.textContent.replace(n ? n.textContent : '', ''); return `<a href="#${esc(h.id)}" data-id="${esc(h.id)}">${n ? `<b>${esc(n.textContent)}</b>` : ''}${esc(t)}</a>`; }).join('');
     if (tocIO) tocIO.disconnect();
     tocIO = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) $$('#toc a').forEach(a => a.classList.toggle('active', a.dataset.id === e.target.id));
