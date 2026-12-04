@@ -1451,6 +1451,14 @@ body{background:linear-gradient(135deg,#f3f8fd 0%,#edf5fb 52%,#f5f9fd 100%)}
 .nurse-subrole[aria-pressed="true"]{box-shadow:0 0 0 3px #1d6fd0,0 0 0 7px rgba(29,111,208,.18),0 14px 28px rgba(20,70,140,.2)!important}
 .nurse-subroles:has(.nurse-subrole[aria-pressed="true"]) .nurse-subrole[aria-pressed="false"]{opacity:.6;filter:saturate(.6)}
 .nurse-subroles .nurse-subrole[aria-pressed="false"]:hover{opacity:1;filter:none}
-.nurse-subrole[aria-pressed="true"]::after{content:"✓ เลือกอยู่";position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:4;padding:2px 10px;border-radius:999px;background:#1d6fd0;color:#fff;font-size:11px;font-weight:700;line-height:18px;box-shadow:0 4px 10px rgba(0,0,0,.25)}
 .role-card[aria-checked="true"] .role-check{width:auto!important;height:24px!important;padding:0 10px 0 8px;border-radius:999px!important;gap:4px;display:inline-flex!important;align-items:center;background:#1d6fd0!important;font-size:12px!important;font-weight:700;top:10px!important;right:10px!important;box-shadow:0 4px 10px rgba(29,111,208,.32)!important;border:0!important}
 .role-card[aria-checked="true"] .role-check::after{content:"เลือกอยู่";font-size:11px}
+/* หน้าที่พยาบาลที่เลือก: ป้ายมุมซ้ายบนเป็นสีน้ำเงิน + ✓ (ไม่บังหน้าพยาบาล) */
+.nurse-subrole[aria-pressed="true"] .subrole-art-label{background:#1d6fd0!important;color:#fff!important;border-color:transparent!important;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.nurse-subrole[aria-pressed="true"] .subrole-art-label::before{content:"✓ ";font-weight:800}
+
+/* เอาปุ่มลูกศรมุมขวาบนของการ์ดหน้าที่พยาบาลออก (ทั้งการ์ดกดได้อยู่แล้ว) */
+.nurse-subrole>.subrole-arrow{display:none!important}
+.nurse-subrole{cursor:pointer}
+.nurse-subrole[aria-pressed="false"]:hover{box-shadow:0 0 0 2px #9fcdf1,0 10px 22px rgba(20,70,140,.15)}
+.nurse-subrole .subrole-levels,.nurse-subrole .subrole-monitor{display:none!important}
