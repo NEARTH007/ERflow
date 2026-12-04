@@ -221,6 +221,25 @@
   setPhase(1);
   const sc = $('#statChapters'); if (sc) sc.textContent = M.CHAPTERS.length;
 
+  /* ---------- บทแนะนำ (FEATURED) — รูปจาก CHAPTER_IMG หรือภาพแทนอัตโนมัติ ---------- */
+  const GROUP_ICON = { start: '★', patient: '＋', assessment: '✎', treatment: '⚕', disposition: '⇥', quality: '▤', admin: '⚙' };
+  const groupIdx = id => Math.max(0, M.GROUPS.findIndex(g => g.id === id));
+  const artFor = c => {
+    const img = (M.CHAPTER_IMG || {})[c.id];
+    if (img) return `<span class="rd-art"><img src="${img}" alt="" loading="lazy"></span>`;
+    const g = M.GROUPS.find(x => x.id === c.group) || { title: '' };
+    return `<span class="rd-art rd-auto g${groupIdx(c.group) % 7}"><i aria-hidden="true">${GROUP_ICON[c.group] || '＋'}</i><b>บทที่ ${c.num}</b><small>${esc(g.title)}</small></span>`;
+  };
+  const rc = $('#readyCards');
+  const featured = (M.FEATURED || M.READY || []).slice(0, 4).map(id => chapterById(id)).filter(Boolean);
+  if (rc) rc.innerHTML = featured.map(c => {
+    const ready = (M.READY || []).includes(c.id);
+    return `<a class="rd-card" href="${chapterUrl(c.id)}" data-roles="${c.roles.join(' ')}">
+      ${artFor(c)}
+      <span class="rd-body"><span class="rd-meta">บทที่ ${c.num} · <b class="${ready ? '' : 'draft'}">${ready ? 'พร้อมใช้' : 'กำลังจัดทำ'}</b></span><strong>${esc(c.title)}</strong><small>${esc(c.summary)}</small><em>อ่านบทนี้ →</em></span>
+    </a>`;
+  }).join('');
+
   /* ---------- การ์ดบทแยกหมวด ---------- */
   $('#groups').innerHTML = M.GROUPS.map((g, groupIndex) => {
     const items = M.CHAPTERS.filter(c => c.group === g.id);
@@ -239,6 +258,7 @@
     syncNurseSubroles(role);
     let shown = 0;
     $$('.ch-card').forEach(a => { const roles = a.dataset.roles.split(' '), ok = Role.match(roles, role); a.hidden = !ok; if (ok) shown++; a.classList.toggle('for-you', Role.mine(roles, role)); });
+    $$('.rd-card').forEach(a => { a.hidden = !Role.match(a.dataset.roles.split(' '), role); });
     $$('.group').forEach(g => {
       const visible = $$('.ch-card', g).filter(a => !a.hidden).length;
       g.hidden = visible === 0;

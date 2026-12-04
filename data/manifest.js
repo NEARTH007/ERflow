@@ -49,3 +49,16 @@ Manual.JOURNEY = [
 
 /** บทที่มีเนื้อหาแล้ว — บทอื่นแสดงป้าย "กำลังจัดทำ" */
 Manual.READY = ['er-overview', 'patient-arrival', 'triage', 'er-workbench'];
+
+/** บทแนะนำบนหน้าแรก (ไม่เกิน 4 บท) — เปลี่ยนได้ตามต้องการ */
+Manual.FEATURED = ['er-overview', 'patient-arrival', 'triage', 'er-workbench'];
+/** รูปประจำบท (สัดส่วน 16:10) — บทที่ไม่มีรูปจะใช้ภาพแทนอัตโนมัติ */
+Manual.CHAPTER_IMG = {
+  'er-overview': 'assets/images/journey/er-flow-map.jpg',
+  'patient-arrival': 'assets/images/journey/thumb/patient-arrival.png',
+  'triage': 'assets/images/journey/thumb/triage-patient.png',
+  'er-workbench': 'assets/images/journey/thumb/er-workbench.png',
+};
+
+/** วันที่อัปเดตเนื้อหาล่าสุด (แสดงที่ส่วนท้ายเว็บ) */
+Manual.UPDATED = '4 ธ.ค. 2569';

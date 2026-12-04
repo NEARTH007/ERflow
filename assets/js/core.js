@@ -182,6 +182,23 @@ window.Manual = window.Manual || {};
       const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
       $('#readbar').style.width = (max > 0 ? h.scrollTop / max * 100 : 0) + '%';
     }, { passive: true });
+
+    // ส่วนท้ายเว็บ (ทุกหน้า)
+    const main = $('#main');
+    if (main && !$('.site-foot', main)) {
+      const ready = (M.READY || []).length, total = M.CHAPTERS.length;
+      const foot = document.createElement('footer');
+      foot.className = 'site-foot';
+      foot.innerHTML = `
+        <div class="sf-top">
+          <div class="sf-brand"><b>คู่มือการใช้งาน HOSxP ER</b><span>คู่มือแอปห้องฉุกเฉิน สำหรับพยาบาล แพทย์ และเจ้าหน้าที่ ER</span>
+            <span class="sf-progress"><i style="width:${Math.round(ready / total * 100)}%"></i></span><small>เนื้อหาพร้อมใช้ ${ready} จาก ${total} บท · อัปเดตล่าสุด ${M.UPDATED || '-'}</small></div>
+          <nav class="sf-links" aria-label="ลิงก์ส่วนท้าย"><b>ไปที่</b><a href="index.html">หน้าแรก</a><a href="index.html#patient-journey">เส้นทางผู้ป่วย</a><a href="index.html#readyTitle">บทแนะนำ</a><a href="index.html#tocTitle">สารบัญทั้งหมด</a></nav>
+          <div class="sf-help"><b>ต้องการความช่วยเหลือ</b><span>พบปัญหาการใช้งานหรือเนื้อหาไม่ตรงกับหน้าจอจริง แจ้งผู้ดูแลระบบ HOSxP ของโรงพยาบาล</span><button type="button" class="sf-top-btn">↑ กลับขึ้นด้านบน</button></div>
+        </div>`;
+      main.appendChild(foot);
+      $('.sf-top-btn', foot).addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+    }
   };
 
   /* ---------------- HERO BACKDROP ---------------- */
