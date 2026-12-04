@@ -110,28 +110,61 @@ window.Manual = window.Manual || {};
   M.search = search;
 
   /* ---------------- SHELL: เมนูข้าง + ค้นหา + มือถือ ---------------- */
+  M.GROUP_SVG = {
+    start: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg>',
+    patient: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="8" r="3.5"/><path d="M3 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M18.5 8v6M15.5 11h6"/></svg>',
+    assessment: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M9 4.5V3.5h6v1"/><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4"/></svg>',
+    treatment: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v5a4 4 0 0 0 8 0V3"/><path d="M10 12v2.5a5 5 0 0 0 10 0V12"/><circle cx="20" cy="10" r="2"/></svg>',
+    disposition: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h9"/></svg>',
+    quality: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="6" y="11" width="3" height="6" rx="1"/><rect x="11" y="7" width="3" height="10" rx="1"/><rect x="16" y="13" width="3" height="4" rx="1"/></svg>',
+    admin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>',
+  };
+  M.GROUP_ICON = M.GROUP_SVG;
   M.shell = function ({ currentId } = {}) {
     Role.init();
     const side = $('#sidebar');
     side.innerHTML = `
       <a class="brand brand-v2" href="index.html" aria-label="คู่มือการใช้งาน HOSxP ER — หน้าแรก"><span class="bv-logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" fill="#fff"/><path d="M4 23h6l2-4 3 8 3-12 2 8h8" fill="none" stroke="#7ff0e0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/></svg></span><span class="bv-text"><b>HOSxP ER</b><small>คู่มือการใช้งาน</small></span><span class="bv-tag">v1.0</span></a>
       <a class="side-home${currentId ? '' : ' is-on'}" href="index.html"${currentId ? '' : ' aria-current="page"'}><span class="sh-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.6 12 3.8l8.5 6.8V20a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></span><span>หน้าแรก</span><small>ภาพรวมคู่มือ</small></a>
-      <button class="side-btn" id="openSearch" type="button"><span aria-hidden="true">⌕</span> ค้นหาในคู่มือ <kbd>Ctrl K</kbd></button>
-      <label class="role-select">แสดงสำหรับ
-        <select id="roleSelect">${M.ROLES.filter(r => !r.parent).map(r => `<option value="${r.id}">${esc(r.name)}</option>`).join('')}<optgroup label="บทบาทย่อยพยาบาล ER">${M.ROLES.filter(r => r.parent === 'er_nurse').map(r => `<option value="${r.id}">${esc(r.name)}</option>`).join('')}</optgroup></select>
-      </label>
+      <button class="side-btn" id="openSearch" type="button"><span aria-hidden="true">⌕</span> ค้นหาในคู่มือ</button>
+      <div class="role-pick" role="group" aria-label="แสดงสำหรับบทบาท"><span class="rp-label">แสดงสำหรับ</span>
+        <div class="rp-main">${M.ROLES.filter(r => !r.parent).map(r => `<button type="button" class="rp-btn" data-role="${r.id}" aria-pressed="false">${r.id === 'all' ? '<span class="rp-av rp-all"><img src="assets/images/roles/er_nurse.png" alt=""><img src="assets/images/roles/er_doctor.png" alt=""></span>' : `<span class="rp-av"><img src="assets/images/roles/${r.id}.png" alt=""></span>`}<span>${esc(r.id === 'all' ? 'ทั้งหมด' : r.name.replace(' ER', ''))}</span></button>`).join('')}</div>
+        <div class="rp-sub" hidden>${M.ROLES.filter(r => r.parent === 'er_nurse').map(r => `<button type="button" class="rp-chip" data-role="${r.id}" aria-pressed="false">${esc(r.name.replace('พยาบาล', '').trim() || r.name)}</button>`).join('')}</div>
+      </div>
+      <div class="nav-prog"><div class="np-row"><span>เนื้อหาพร้อมใช้</span><b>${(M.READY || []).length}/${M.CHAPTERS.length} บท</b></div><span class="np-bar"><i style="width:${Math.round((M.READY || []).length / M.CHAPTERS.length * 100)}%"></i></span></div>
       <div class="nav-count" id="navCount" aria-live="polite"></div>
-      <nav id="nav" aria-label="บทในคู่มือ">${M.GROUPS.map(g => {
+      <nav id="nav" aria-label="บทในคู่มือ">${M.GROUPS.map((g, gi) => {
         const items = M.CHAPTERS.filter(c => c.group === g.id);
         if (!items.length) return '';
-        return `<div class="nav-group" data-group="${g.id}"><h4>${esc(g.title)}</h4><ul>${items.map(c =>
-          `<li data-roles="${c.roles.join(' ')}" class="${(M.READY || []).includes(c.id) ? 'is-ready' : 'is-draft'}"><a href="${chapterUrl(c.id)}" ${c.id === currentId ? 'aria-current="page"' : ''}>${esc(c.title)}</a></li>`).join('')}</ul></div>`;
+        return `<div class="nav-group" data-group="${g.id}"><button class="ng-head g${gi % 7}" type="button" aria-expanded="true"><span class="ng-ic" aria-hidden="true">${M.GROUP_ICON[g.id] || '＋'}</span><span class="ng-t">${esc(g.title)}</span><span class="ng-n">${items.length}</span><span class="ng-chev" aria-hidden="true"></span></button><ul>${items.map(c =>
+          `<li data-roles="${c.roles.join(' ')}" class="${(M.READY || []).includes(c.id) ? 'is-ready' : 'is-draft'}"><a href="${chapterUrl(c.id)}" ${c.id === currentId ? 'aria-current="page"' : ''}><span class="nv-dot" aria-hidden="true"></span><span class="nv-t">${esc(c.title)}</span>${(M.READY || []).includes(c.id) ? '' : '<span class="nv-soon">เร็ว ๆ นี้</span>'}</a></li>`).join('')}</ul></div>`;
       }).join('')}</nav>`;
-    $('#roleSelect').addEventListener('change', e => Role.set(e.target.value));
+    $$('.role-pick [data-role]').forEach(b => b.addEventListener('click', () => {
+      const r = b.dataset.role;
+      // กดบทบาทย่อยที่เลือกอยู่ซ้ำ = กลับไปพยาบาล ER
+      Role.set(b.classList.contains('rp-chip') && b.getAttribute('aria-pressed') === 'true' ? 'er_nurse' : r);
+    }));
+
+    // เลื่อนเมนูข้างให้เห็นบทที่เปิดอยู่
+    setTimeout(() => { const cur = $('#nav a[aria-current="page"]'); if (cur && side.scrollHeight > side.clientHeight) { const r = cur.getBoundingClientRect(), sr = side.getBoundingClientRect(); if (r.top < sr.top || r.bottom > sr.bottom) side.scrollTop += r.top - sr.top - sr.height / 3; } }, 60);
+
+    // หมวดในเมนูข้าง: พับ/กางได้ จำค่าที่ผู้ใช้เลือก
+    const navKey = id => 'erNavOpen:' + id;
+    $$('#nav .nav-group').forEach(g => {
+      const id = g.dataset.group, ids = M.CHAPTERS.filter(c => c.group === id).map(c => c.id);
+      let open = currentId ? ids.includes(currentId) : ids.some(x => (M.READY || []).includes(x));
+      try { const v = localStorage.getItem(navKey(id)); if (v !== null && !(currentId && ids.includes(currentId))) open = v === '1'; } catch (e) {}
+      const btn = $('.ng-head', g), set = o => { g.classList.toggle('is-open', o); btn.setAttribute('aria-expanded', String(o)); };
+      set(open);
+      btn.addEventListener('click', () => { const o = !g.classList.contains('is-open'); set(o); try { localStorage.setItem(navKey(id), o ? '1' : '0'); } catch (e) {} });
+    });
 
     // เมนูข้างตอบสนองบทบาท
     Role.on(role => {
-      $('#roleSelect').value = role;
+      const par = Role.parent(role);
+      $$('.rp-btn').forEach(b => { const on = b.dataset.role === role || b.dataset.role === par; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+      $$('.rp-chip').forEach(b => { const on = b.dataset.role === role; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+      const sub = $('.rp-sub'); if (sub) sub.hidden = !(role === 'er_nurse' || par === 'er_nurse');
       let shown = 0;
       const lis = $$('#nav li');
       lis.forEach(li => {

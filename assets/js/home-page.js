@@ -222,7 +222,7 @@
   const sc = $('#statChapters'); if (sc) sc.textContent = M.CHAPTERS.length;
 
   /* ---------- บทแนะนำ (FEATURED) — รูปจาก CHAPTER_IMG หรือภาพแทนอัตโนมัติ ---------- */
-  const GROUP_ICON = { start: '★', patient: '＋', assessment: '✎', treatment: '⚕', disposition: '⇥', quality: '▤', admin: '⚙' };
+  const GROUP_ICON = M.GROUP_ICON || {};
   const groupIdx = id => Math.max(0, M.GROUPS.findIndex(g => g.id === id));
   const artFor = c => {
     const img = (M.CHAPTER_IMG || {})[c.id];

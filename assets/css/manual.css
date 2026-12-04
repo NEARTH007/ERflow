@@ -1357,3 +1357,69 @@ body{background:linear-gradient(135deg,#f3f8fd 0%,#edf5fb 52%,#f5f9fd 100%)}
 .bv-text b{font-size:18px;letter-spacing:-.01em;color:#0d2747}
 .bv-text small{font-size:12px;color:#6b819e;font-weight:600}
 .bv-tag{margin-left:auto;align-self:flex-start;margin-top:4px;padding:1px 7px;border-radius:999px;background:#e8f1fb;color:#1d5c9c;font-size:10.5px;font-weight:700}
+
+/* =================== เมนูข้าง: หัวหมวดมีไอคอน + พับเก็บได้ =================== */
+.nav-group{margin:4px 0}
+.ng-head{display:flex;align-items:center;gap:9px;width:100%;padding:7px 8px;border:0;border-radius:10px;background:none;cursor:pointer;text-align:left;color:#2c4566;transition:background .2s}
+.ng-head:hover{background:#f0f6fd}
+.ng-ic{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;color:#fff;font-size:13px;line-height:1;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 3px 8px rgba(20,60,120,.15)}
+.ng-head.g0{--a:#1a4c9c;--b:#3d95d8}.ng-head.g1{--a:#0f6f8f;--b:#33b6c9}.ng-head.g2{--a:#3a4fb8;--b:#7c8ff0}
+.ng-head.g3{--a:#0f7a5a;--b:#3cc29a}.ng-head.g4{--a:#a0561a;--b:#e6a14a}.ng-head.g5{--a:#5b3aa8;--b:#9b7ce6}.ng-head.g6{--a:#4a5568;--b:#8a9ab0}
+.ng-t{flex:1;min-width:0;font-size:13.5px;font-weight:700}
+.ng-n{flex:none;min-width:22px;padding:0 6px;border-radius:999px;background:#eef3f9;color:#6b819e;font-size:11px;font-weight:700;text-align:center;line-height:18px}
+.ng-chev{flex:none;width:8px;height:8px;margin-right:4px;border-right:2px solid #8aa0bb;border-bottom:2px solid #8aa0bb;transform:rotate(-45deg);transition:transform .25s}
+.nav-group.is-open .ng-chev{transform:rotate(45deg)}
+.nav-group ul{display:none;margin:0 0 0 20px;padding-left:10px;border-left:1px solid #e1eaf4}
+.nav-group.is-open ul{display:block;margin-bottom:6px;animation:ngOpen .25s ease}
+@keyframes ngOpen{from{opacity:0;transform:translateY(-4px)}}
+
+/* ไอคอนหมวด: ลายเส้น SVG บนกล่องสีอ่อน */
+.ng-ic{width:28px;height:28px;border-radius:9px;background:var(--t);color:var(--a);box-shadow:none;font-size:0}
+.ng-ic svg{width:17px;height:17px}
+.ng-head.g0{--t:#e6f0fc}.ng-head.g1{--t:#e1f4f7}.ng-head.g2{--t:#e9ecfb}.ng-head.g3{--t:#e2f5ee}.ng-head.g4{--t:#fbefe2}.ng-head.g5{--t:#efe9fb}.ng-head.g6{--t:#ebeef2}
+.nav-group.is-open .ng-ic{background:var(--a);color:#fff}
+.rd-auto i{font-size:0;opacity:1}
+.rd-auto i svg{width:46px;height:46px;color:#fff;opacity:.9}
+
+/* =================== เมนูข้าง: สถานะบท + ความคืบหน้า =================== */
+.nav-prog{margin:4px 2px 8px;padding:9px 11px;border-radius:12px;background:#f1f7fd;border:1px solid #e0ebf6}
+.np-row{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:#5b7291}
+.np-row b{color:#0d7a4c;font-size:12.5px}
+.np-bar{display:block;height:6px;margin-top:6px;border-radius:9px;background:#dbe6f2;overflow:hidden}
+.np-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#22a565,#4fd39a)}
+.nav-group a{gap:8px}
+.nv-dot{flex:none;width:7px;height:7px;border-radius:50%;background:#cfd9e5}
+.nav-group li.is-ready .nv-dot{background:#22a565;box-shadow:0 0 0 3px rgba(34,165,101,.15)}
+.nv-t{flex:1;min-width:0}
+.nv-soon{flex:none;padding:0 7px;border-radius:999px;background:#eef2f7;color:#8293a8;font-size:10px;font-weight:600;line-height:17px;white-space:nowrap}
+.nav-group li.is-draft a{color:#7a8ba1}
+.nav-group li.for-you.is-draft .nv-soon{display:none}
+.nav-group a[aria-current="page"] .nv-soon{background:#dcebfa;color:#1d5c9c}
+.nv-soon{display:none}
+.nav-group li.is-draft a:hover .nv-soon,.nav-group a[aria-current="page"] .nv-soon{display:inline-block}
+
+/* =================== เลือกบทบาท: ปุ่ม 3 ปุ่ม + บทบาทย่อยพยาบาล =================== */
+.role-pick{margin:6px 0 8px}
+.rp-label{display:block;font-size:12px;color:#6b819e;margin:0 2px 6px}
+.rp-main{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:14px;background:#eef3f9;border:1px solid #e0e9f3}
+.rp-btn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px 5px;border:0;border-radius:10px;background:none;color:#5b7291;font-size:12px;font-weight:600;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.rp-btn:hover{background:rgba(255,255,255,.7)}
+.rp-btn.on{background:#fff;color:#1d5c9c;box-shadow:0 3px 10px rgba(20,60,120,.12)}
+.rp-av{display:flex;justify-content:center;width:30px;height:30px;border-radius:50%;overflow:hidden;background:#dfeaf6;border:2px solid #fff}
+.rp-av img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.rp-av.rp-all{width:40px;border-radius:15px}
+.rp-av.rp-all img{width:50%;object-position:50% 15%}
+.rp-btn.on .rp-av{border-color:#9fcdf1}
+.rp-sub{display:flex;gap:6px;margin-top:6px;padding-left:2px;animation:ngOpen .25s ease}
+.rp-sub[hidden]{display:none}
+.rp-sub::before{content:"เฉพาะ";align-self:center;font-size:11px;color:#8293a8;margin-right:2px}
+.rp-chip{padding:3px 11px;border-radius:999px;border:1px solid #d6e3f0;background:#fff;color:#4b6382;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s}
+.rp-chip:hover{border-color:#9fcdf1}
+.rp-chip.on{background:#1d5c9c;border-color:#1d5c9c;color:#fff}
+
+/* =================== บทที่กำลังเปิดอยู่: เด่นชัด =================== */
+.nav-group a[aria-current="page"]{position:relative;margin-left:-11px;padding-left:19px;border-radius:0 10px 10px 0;background:linear-gradient(90deg,#dcebfb,#eef5fd);color:#0f4c8f;font-weight:700;box-shadow:none;transform:none}
+.nav-group a[aria-current="page"]::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:4px;border-radius:0 4px 4px 0;background:linear-gradient(180deg,#1a4c9c,#3d95d8)}
+.nav-group a[aria-current="page"] .nv-dot{background:#1d5c9c;box-shadow:0 0 0 3px rgba(29,92,156,.18)}
+.nav-group a[aria-current="page"]:hover{transform:none;background:linear-gradient(90deg,#d3e6fa,#e8f2fd)}
+.nav-group li.is-draft a[aria-current="page"]{color:#0f4c8f}
