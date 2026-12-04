@@ -1216,3 +1216,10 @@ body{background:linear-gradient(135deg,#f3f8fd 0%,#edf5fb 52%,#f5f9fd 100%)}
 .journey .flow-card:not(:last-child)::after{left:auto;display:block}
 .journey .flow-card:last-child::after{display:none}
 .journey .flow-card{overflow:visible}
+
+/* รูปการ์ดเส้นทาง: ให้คมบนจอใหญ่ — ไม่ใช้ 3D/ฟิลเตอร์บนรูป */
+.journey .journey-symbol{transform-style:flat;transform:none}
+.journey .journey-image{filter:none;transform:none;image-rendering:auto;backface-visibility:visible}
+.journey .flow-card:hover{transform:translateY(-5px)}
+.journey .flow-card:hover .journey-symbol{transform:none}
+.journey .flow-card.role-match .journey-illustration{animation:none}

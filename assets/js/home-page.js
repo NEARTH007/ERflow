@@ -187,19 +187,19 @@
   $('#journey').innerHTML = M.JOURNEY.map((j, k) => {
     const c = chapterById(j.chapter);
     const image = j.chapter === 'patient-arrival'
-      ? 'assets/images/journey/patient-arrival.png'
+      ? 'assets/images/journey/thumb/patient-arrival.png'
       : j.chapter === 'triage'
-        ? 'assets/images/journey/triage-patient.png'
+        ? 'assets/images/journey/thumb/triage-patient.png'
         : j.chapter === 'nurse-assessment'
-          ? 'assets/images/journey/patient-assessment.png'
+          ? 'assets/images/journey/thumb/patient-assessment.png'
           : j.chapter === 'er-workbench'
-            ? 'assets/images/journey/er-workbench.png'
+            ? 'assets/images/journey/thumb/er-workbench.png'
             : j.chapter === 'orders'
-              ? 'assets/images/journey/er-treatment.png'
+              ? 'assets/images/journey/thumb/er-treatment.png'
               : j.chapter === 'reevaluation'
-                ? 'assets/images/journey/patient-reevaluation.png'
+                ? 'assets/images/journey/thumb/patient-reevaluation.png'
                 : j.chapter === 'discharge'
-                  ? 'assets/images/journey/care-summary.png'
+                  ? 'assets/images/journey/thumb/care-summary.png'
                   : `assets/images/journey/er-step-${String(k + 1).padStart(2, '0')}-photo.jpg?v=20261202c`;
     return `<a class="flow-card" href="${chapterUrl(j.chapter)}" data-roles="${c ? c.roles.join(' ') : 'all'}" data-phase="${j.phase || ''}" style="--step:${k}">
       <span class="journey-symbol" aria-hidden="true"><img class="journey-image" src="${image}" alt="" loading="lazy"></span><span class="n">${String(k + 1).padStart(2, '0')}</span><span class="flow-copy"><strong>${esc(j.title)}</strong><small>${esc(j.desc)}</small><em class="flow-action">ดูวิธีใช้งาน</em></span></a>`;
