@@ -62,6 +62,73 @@
     const n = cards[(i + d + cards.length) % cards.length]; n.focus(); n.click();
   });
 
+  /* ---------- เส้นชีพจรใต้ส่วนหัว (มอนิเตอร์): หางค่อย ๆ จาง + จุดหัวเรืองแสง + วงวาบตอนผ่านยอด ---------- */
+  (function ecgLine() {
+    const box = $('#ecgLine');
+    if (!box || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    // สีไล่ตามความสูง: บนพื้นน้ำเงินของหัวเว็บ = ฟ้าสว่าง, ช่วงเส้นฐาน = น้ำเงิน · จางเข้า-ออกที่ขอบซ้ายขวา
+    svg.innerHTML = '<defs><linearGradient id="ecgG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="150"><stop offset="0" stop-color="#e8fdff"/><stop offset=".55" stop-color="#8ff0ff"/><stop offset=".68" stop-color="#3b9be8"/><stop offset="1" stop-color="#1d6fd0"/></linearGradient>'
+      + '<linearGradient id="ecgF" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".08" stop-color="#fff"/><stop offset=".92" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+      + '<mask id="ecgM" maskUnits="userSpaceOnUse"><rect class="mk" x="0" y="-20" height="200" fill="url(#ecgF)"/></mask></defs>'
+      + '<g mask="url(#ecgM)"><path class="trace"/><path class="t3"/><path class="t2"/><path class="t1"/><circle class="halo" r="10"/><circle class="hd" r="3"/></g>';
+    box.appendChild(svg);
+    const tails = [['t3', 460], ['t2', 220], ['t1', 70]];
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    let anims = [], L = 1, dur = 1, span = 1, peaks = [], passed = 0;
+    // สร้างเส้นใหม่ทุกรอบ: ระยะห่าง/ความสูงยอด/คลื่น P-T สุ่ม เหมือนหัวใจจริง ไม่ซ้ำกัน
+    const build = () => {
+      const W = Math.max(300, box.clientWidth), H = 150, base = 130;
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', W); svg.setAttribute('height', H);
+      $('.mk', svg).setAttribute('width', W);
+      let d = `M0 ${base}`, x = 0, n = 0; peaks = [];
+      // ปกติเต้นสม่ำเสมอ · บางรอบมีช่วงรัวถี่ (แบบผู้ป่วยฉุกเฉิน) · บางจังหวะยอดพุ่งสูง
+      const burstAt = Math.random() < 0.6 ? Math.floor(rnd(1, 4)) : -1, burstLen = Math.floor(rnd(4, 6));
+      const bigs = [Math.floor(rnd(0, 3)), Math.floor(rnd(5, 9))]; // ทุกรอบมียอดสูงอย่างน้อย 1–2 จังหวะ
+      while (x < W + 60) {
+        const fast = burstAt >= 0 && n >= burstAt && n < burstAt + burstLen;
+        const gap = fast ? 14 : 80;
+        d += ` h${gap}`; x += gap;
+        if (!fast) { d += ' q8 -6 16 0 h12'; x += 28; }                       // คลื่น P (ช่วงรัวไม่มี)
+        const big = !fast && (bigs.includes(n) || Math.random() < 0.12), r = big ? Math.round(rnd(75, 112)) : fast ? 26 : 30; // ยอดสูงพุ่งเข้าไปในหัวเว็บ
+        d += ` l4 4 l7 -${r + 4} l7 ${r + 10} l5 -10`;                          // QRS
+        x += 11; peaks.push(x); x += 12;
+        d += fast ? ' h6 q7 -5 14 0' : ' h20 q13 -9 26 0';                     // คลื่น T
+        x += fast ? 20 : 46; n++;
+      }
+      $$('path', svg).forEach(p => p.setAttribute('d', d));
+      L = $('.t1', svg).getTotalLength(); span = L + 460; dur = span / 0.22; passed = 0;
+    };
+    const run = () => {
+      build();
+      anims.forEach(a => a.cancel());
+      anims = tails.map(([c, len]) => {
+        const p = $('.' + c, svg); p.style.strokeDasharray = `${len} ${L + 1000}`;
+        return p.animate([{ strokeDashoffset: len }, { strokeDashoffset: len - span }], { duration: dur, iterations: 1, easing: 'linear', fill: 'forwards' });
+      });
+      anims[2].onfinish = () => setTimeout(run, rnd(200, 900));
+    };
+    run();
+    let rw = box.clientWidth;
+    if (window.ResizeObserver) new ResizeObserver(() => { if (Math.abs(box.clientWidth - rw) > 40) { rw = box.clientWidth; run(); } }).observe(box);
+    const halo = $('.halo', svg), hd = $('.hd', svg), t1 = $('.t1', svg);
+    const tick = () => {
+      const an = anims[2];
+      if (an && an.currentTime != null && an.playState === 'running') {
+        const s = (an.currentTime / dur) * span;
+        if (s <= L) {
+          const pt = t1.getPointAtLength(s);
+          [halo, hd].forEach(c => { c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); });
+          svg.classList.add('run');
+          if (passed < peaks.length && pt.x >= peaks[passed]) { passed++; svg.classList.remove('beat'); void svg.getBoundingClientRect(); svg.classList.add('beat'); }
+        } else svg.classList.remove('run');
+      } else svg.classList.remove('run');
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  })();
+
   /* ---------- หัวเว็บ: ภาพจำลองหน้า "ภาพรวมห้องฉุกเฉิน" ของแอป ---------- */
   (function heroBoard() {
     const hs = $('#heroSearch'); if (hs) hs.addEventListener('click', () => M.search && M.search.open());
@@ -121,46 +188,6 @@
       const req = () => { if (!raf) raf = requestAnimationFrame(apply); };
       hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width * 2 - 1; my = (e.clientY - r.top) / r.height * 2 - 1; hero.style.setProperty('--sx', (e.clientX - r.left) + 'px'); hero.style.setProperty('--sy', (e.clientY - r.top) + 'px'); hero.classList.add('lit'); req(); });
       hero.addEventListener('pointerleave', () => hero.classList.remove('lit'));
-      // เส้นชีพจรวิ่งเองแบบจอมอนิเตอร์: หางค่อย ๆ จาง + จุดหัวเรืองแสง + ป้าย HR เต้นตามจังหวะ
-      const NS = 'http://www.w3.org/2000/svg';
-      const pulse = document.createElementNS(NS, 'svg'); pulse.setAttribute('class', 'hx-pulse'); pulse.setAttribute('aria-hidden', 'true');
-      pulse.innerHTML = '<path class="trace"/><path class="t3"/><path class="t2"/><path class="t1"/><circle class="halo" r="11"/><circle class="hd" r="2.6"/>';
-      hero.appendChild(pulse);
-      const tails = [['t3', 420], ['t2', 200], ['t1', 60]], BEAT = 250, QRS = 118;
-      let pAnims = [], pL = 1, pDur = 1, pSpan = 1, lastBeat = -1;
-      const drawPulse = () => {
-        const W = Math.max(200, pulse.clientWidth), H = 70, base = 44;
-        pulse.setAttribute('viewBox', `0 0 ${W} ${H}`);
-        let d = `M0 ${base}`, x = 0;
-        while (x < W + BEAT) { d += ' h78 q8 -7 16 0 h12 l4 5 l6 -30 l7 40 l5 -15 h20 q13 -11 26 0 h76'; x += BEAT; }
-        $$('path', pulse).forEach(p => p.setAttribute('d', d));
-        const ref = $('.t1', pulse); pL = ref.getTotalLength(); pSpan = pL + 420; pDur = pSpan / 0.2;
-        pAnims.forEach(a => a.cancel());
-        pAnims = tails.map(([c, len]) => {
-          const p = $('.' + c, pulse); p.style.strokeDasharray = `${len} ${pL + 900}`;
-          return p.animate([{ strokeDashoffset: len }, { strokeDashoffset: len - pSpan }], { duration: pDur, iterations: Infinity, easing: 'linear' });
-        });
-      };
-      drawPulse(); if (window.ResizeObserver) new ResizeObserver(drawPulse).observe(pulse);
-      const halo = $('.halo', pulse), hd = $('.hd', pulse);
-      const tick = () => {
-        const an = pAnims[2];
-        if (an && an.currentTime != null) {
-          const sHead = ((an.currentTime % pDur) / pDur) * pSpan;
-          if (sHead <= pL) {
-            const pt = $('.t1', pulse).getPointAtLength(sHead);
-            [halo, hd].forEach(c => { c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); });
-            pulse.classList.add('run');
-            const k = Math.floor((pt.x - QRS) / BEAT);
-            if (pt.x >= QRS && k !== lastBeat) {
-              lastBeat = k;
-              pulse.classList.remove('beat'); void pulse.getBoundingClientRect(); pulse.classList.add('beat');
-            }
-          } else { pulse.classList.remove('run'); lastBeat = -1; }
-        }
-        requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
       // คลิก/แตะที่หัวเว็บ: เส้นชีพจร ECG ขีดผ่านจุดที่กด + วงเต้น 2 จังหวะ (ตึก-ตัก)
       hero.addEventListener('pointerdown', e => {
         const r = hero.getBoundingClientRect(), x = (e.clientX - r.left) + 'px', y = (e.clientY - r.top) + 'px';
@@ -393,7 +420,7 @@
   }).join('');
 
   /* ---------- แผนที่ 3 โซน ---------- */
-  $('#flowPhases').innerHTML = (M.PHASES || []).map(p => {
+  if ($('#flowPhases')) $('#flowPhases').innerHTML = (M.PHASES || []).map(p => {
     const steps = M.JOURNEY.map((j, k) => ({ ...j, k })).filter(j => j.phase === p.id);
     return `<li class="phase" data-phase="${p.id}"><button class="phase-head" type="button" data-phase="${p.id}"><span class="phase-num">${p.id}</span><span><em>${p.en}</em><strong>${esc(p.title)}</strong><small>${esc(p.desc)}</small></span></button>
       <div class="phase-steps">${steps.map(j => `<a href="${chapterUrl(j.chapter)}"><b>${String(j.k + 1).padStart(2, '0')}</b>${esc(j.title)}<i aria-hidden="true">↗</i></a>`).join('')}</div></li>`;
@@ -405,7 +432,7 @@
   $$('#flowMap button[data-phase]').forEach(b => {
     ['mouseenter', 'focus', 'click'].forEach(ev => b.addEventListener(ev, () => setPhase(b.dataset.phase)));
   });
-  setPhase(1);
+  if ($('#flowMap')) setPhase(1); // ไฮไลต์โซนใช้คู่กับแผนที่เท่านั้น
   const sc = $('#statChapters'); if (sc) sc.textContent = M.CHAPTERS.length;
 
   /* ---------- บทแนะนำ (FEATURED) — รูปจาก CHAPTER_IMG หรือภาพแทนอัตโนมัติ ---------- */

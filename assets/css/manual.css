@@ -1885,3 +1885,63 @@ details.faq>p{margin:0;padding:12px 16px 14px 50px;color:#3b5372}
 .hx-pulse .t3{stroke:rgba(120,225,255,.38);stroke-width:1.8}
 .hx-pulse .t2{stroke:rgba(160,245,255,.85);stroke-width:2;filter:drop-shadow(0 1px 1.5px rgba(8,36,100,.5)) drop-shadow(0 0 4px rgba(110,225,255,.8))}
 .hx-pulse .t1{filter:drop-shadow(0 1px 1.5px rgba(8,36,100,.55)) drop-shadow(0 0 5px #8ff0ff) drop-shadow(0 0 10px rgba(85,200,255,.9))}
+
+/* แผนที่ 3 โซนในหน้าบท */
+.ch-flow-map{margin:14px 0 22px}
+.hx-pulse{display:none!important}
+
+/* =================== ลดของตกแต่ง ให้ดูคลีน =================== */
+/* การ์ดสารบัญ: พื้นขาวเรียบ ไม่มีวงกลมตกแต่ง เงาบาง */
+.ch-card::before{display:none}
+.ch-card{background:#fff;box-shadow:0 1px 3px rgba(17,64,112,.06)}
+.ch-card.is-draft{background:#f8fafd;box-shadow:none}
+.ch-card:hover{box-shadow:0 6px 16px rgba(17,64,112,.1)}
+/* หัวข้อ: เอาเส้นตกแต่งข้างหัวข้อออก */
+.home-sec h2::after,.group h2::after,.group-heading h2::after{display:none!important}
+/* การ์ดบทบาท/เส้นทาง: เงาเบาลง */
+.role-card{box-shadow:0 2px 8px rgba(17,64,112,.06)}
+.journey .flow-card{box-shadow:0 2px 8px rgba(13,76,137,.06)}
+.flow-card::before,.journey .flow-card::before{display:none!important}
+
+/* เมนูข้าง: ไอคอนหมวดเป็นลายเส้นล้วน ไม่มีกล่องสี */
+.ng-ic,.nav-group.is-open .ng-ic{background:none!important;box-shadow:none!important;color:#7d90aa!important;width:22px;height:22px}
+.nav-group.is-open .ng-ic{color:var(--a)!important}
+.ng-ic svg{width:18px;height:18px}
+.ng-n{background:none;color:#9aabbf}
+
+/* =================== เส้นชีพจรใต้ส่วนหัว =================== */
+.ecg-line{position:relative;height:56px;margin:-6px 6px -22px;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ecg-line svg{display:block;overflow:visible}
+.ecg-line path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ecg-line .trace{stroke:rgba(29,111,208,.12);stroke-width:1.2}
+.ecg-line .t3{stroke:rgba(47,140,230,.22);stroke-width:1.6}
+.ecg-line .t2{stroke:rgba(29,111,208,.55);stroke-width:1.9;filter:drop-shadow(0 0 3px rgba(80,170,240,.5))}
+.ecg-line .t1{stroke:#1d6fd0;stroke-width:2.3;filter:drop-shadow(0 0 4px rgba(80,180,250,.9))}
+.ecg-line .hd{fill:#fff;stroke:#1d6fd0;stroke-width:2;opacity:0;filter:drop-shadow(0 0 5px rgba(80,180,250,1))}
+.ecg-line .halo{fill:rgba(80,170,240,.25);opacity:0;transform-box:fill-box;transform-origin:center}
+.ecg-line svg.run .hd,.ecg-line svg.run .halo{opacity:1}
+.ecg-line svg.beat .halo{animation:ecgHalo .55s ease-out}
+@keyframes ecgHalo{0%{transform:scale(.6);fill:rgba(80,170,240,.55)}100%{transform:scale(2.4);fill:rgba(80,170,240,0)}}
+@media(max-width:720px){.ecg-line{height:44px;margin:-4px 0 -18px}}
+
+/* เส้นชีพจร: กล่องสูงขึ้น ซ้อนขึ้นไปทับขอบล่างของหัวเว็บ ให้ยอดสูงพุ่งเข้าไปได้ */
+.ecg-line{position:relative;z-index:4;height:150px;margin:-96px 6px -60px;-webkit-mask-image:none;mask-image:none}
+.ecg-line .trace{stroke:url(#ecgG);stroke-opacity:.16}
+.ecg-line .t3{stroke:url(#ecgG);stroke-opacity:.3}
+.ecg-line .t2{stroke:url(#ecgG);stroke-opacity:.7}
+.ecg-line .t1{stroke:url(#ecgG);filter:drop-shadow(0 0 4px rgba(120,220,255,.95))}
+@media(max-width:720px){.ecg-line{height:150px;margin:-96px 0 -60px}}
+.ecg-line{margin-bottom:-26px}
+@media(max-width:720px){.ecg-line{margin-bottom:-30px}}
+
+/* =================== หน้าบท: คลีนขึ้น =================== */
+/* เลขหัวข้อเป็นตัวเลขสีน้ำเงินเฉย ๆ */
+.h2-n{width:auto;height:auto;padding:0 2px 0 0;border-radius:0;background:none;color:#2f7fd0;font-size:15px;box-shadow:none;letter-spacing:.5px}
+/* บทที่กำลังจัดทำ: รายการธรรมดา ไม่มีกล่อง */
+.dc-list{gap:4px}
+.dc-list li{background:none;border:0;padding:6px 4px 6px 30px;border-radius:0}
+.dc-list li::before{left:2px;top:8px;background:#e4effb}
+.draft-card{box-shadow:0 2px 10px rgba(20,93,168,.05)}
+/* หัวบทเตี้ยลง ปุ่มพิมพ์เล็กลง */
+.ch-hero{padding-top:26px!important;padding-bottom:24px!important}
+.ch-hero .actions .btn,.ch-hero .actions button,.ch-hero .actions a{padding:5px 12px;font-size:12.5px}

@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
 <meta name="theme-color" content="#1a4c9c">
-<link rel="stylesheet" href="assets/css/manual.css?v=20261207k">
+<link rel="stylesheet" href="assets/css/manual.css?v=20261207v">
 </head>
 <body>
 <div class="layout home">
@@ -40,6 +40,7 @@
         <div class="al-btns"><span class="al-snooze">อีก 5 นาที</span><span class="al-save">บันทึกรอบ</span></div>
       </div>
     </header>
+    <div class="ecg-line" id="ecgLine" aria-hidden="true"></div>
 
     <section class="home-sec" aria-labelledby="roleTitle">
       <h2 id="roleTitle">คุณทำงานในบทบาทใด</h2>
@@ -62,12 +63,6 @@
       </div>
     </section>
 
-    <section class="home-sec ready-sec" aria-labelledby="readyTitle">
-      <h2 id="readyTitle">บทแนะนำ</h2>
-      <p>เริ่มจากบทเหล่านี้ก่อน · ดูบททั้งหมดในสารบัญด้านล่าง</p>
-      <div class="ready-cards" id="readyCards"></div>
-    </section>
-
     <section class="home-sec toc-sec" aria-labelledby="tocTitle">
       <h2 id="tocTitle">สารบัญทั้งหมด</h2>
       <p><span class="toc-key"><i class="k-ready"></i>พร้อมใช้</span><span class="toc-key"><i class="k-draft"></i>กำลังจัดทำ</span></p>
@@ -77,9 +72,9 @@
 </div>
 
 <!-- ลำดับโหลด: data → core → หน้า -->
-<script src="data/roles.js?v=20261207k"></script>
-<script src="data/manifest.js?v=20261207k"></script>
-<script src="assets/js/core.js?v=20261207k"></script>
-<script src="assets/js/home-page.js?v=20261207k"></script>
+<script src="data/roles.js?v=20261207v"></script>
+<script src="data/manifest.js?v=20261207v"></script>
+<script src="assets/js/core.js?v=20261207v"></script>
+<script src="assets/js/home-page.js?v=20261207v"></script>
 </body>
 </html>

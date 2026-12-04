@@ -59,7 +59,7 @@
       </ul>
       ${suggest.length ? `<h2 id="read-now"><span class="h2-n" aria-hidden="true">02</span>อ่านบทที่พร้อมแล้วไปก่อน</h2>
       <ul class="more-links">${suggest.map(c => `<li data-roles="${c.roles.join(' ')}"><a href="${chapterUrl(c.id)}"><span class="ml-n">บทที่ ${c.num}</span><strong>${esc(c.title)}</strong><small>${esc(c.summary)}</small><em class="ok">พร้อมใช้</em></a></li>`).join('')}</ul>` : ''}
-      <div class="dc-actions"><a class="dc-btn" href="index.html">← กลับหน้าแรก</a><a class="dc-btn ghost" href="index.html#tocTitle">ดูสารบัญทั้งหมด</a></div>`;
+      `;
     buildTOC();
   }
 
