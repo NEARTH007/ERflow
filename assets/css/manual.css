@@ -1649,3 +1649,103 @@ details.faq>p{margin:0;padding:12px 16px 14px 50px;color:#3b5372}
 .tab-scale>.fx-alert[class]{top:88px}
 @keyframes bgPan{0%{translate:0 0}50%{translate:-30px -8px}100%{translate:-12px -16px}}
 .tab-scale>.fx-alert[class]{top:58px}
+
+/* =================== แท็บเล็ตจำลอง: หน้าข้อมูลผู้ป่วย (แตะการ์ดผู้ป่วย) =================== */
+.tp-pt{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;background:#eef1f8;opacity:0;translate:60px 0;pointer-events:none;transition:opacity .4s ease,translate .5s cubic-bezier(.2,.8,.2,1)}
+.tab-scale.pt-on .tp-pt{opacity:1;translate:0 0}
+.tab-scale.pt-on .tp-cursor{transition:transform .5s cubic-bezier(.45,.05,.25,1),scale .15s}
+.ob-chip.g{background:#1fa866;color:#fff}
+.pt-body{flex:1;min-height:0;display:grid;grid-template-columns:62px 600px;gap:10px}
+.pt-main{display:flex;flex-direction:column;gap:7px;margin-top:10px;padding:10px 12px;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(20,40,90,.06);align-self:start}
+.pt-head{display:flex;align-items:center;gap:8px}
+.pt-head b{display:block;font-size:13px}.pt-head small{font-size:9px;color:#6b7591}
+.pt-ic{flex:none;width:26px;height:30px;border-radius:6px;background:linear-gradient(160deg,#5aa0f0,#2f6fd0);position:relative}
+.pt-ic::after{content:"♥";position:absolute;inset:0;display:grid;place-items:center;color:#ff5a6e;font-size:12px}
+.pt-new{margin-left:auto;display:flex;align-items:center;gap:5px;padding:5px 10px;border:1px solid #d9e0ec;border-radius:999px;font-weight:700;font-size:10px;color:#0b2a8f}
+.pt-new i{display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#2f5ed8;color:#fff;font-style:normal;font-size:10px}
+.pt-meas{display:flex;gap:14px;font-size:9.5px;color:#6b7591;padding-bottom:4px;border-bottom:1px solid #edf0f6}
+.pt-meas b{font-size:12px;color:#14213d}
+.pt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.pt-card{position:relative;padding:8px 10px;border-radius:11px;border:1px solid #e3e8f2;background:#fff;transition:border-color .3s,box-shadow .3s}
+.pt-card small{display:block;font-size:10px;font-weight:700;color:#14213d}
+.pt-card b{display:block;margin-top:6px;font-size:17px;font-weight:600;color:#14213d}
+.pt-card b em{font-style:normal;font-size:9px;color:#6b7591;font-weight:500}
+.pt-tr{position:absolute;right:8px;top:7px;padding:1px 7px;border-radius:999px;background:#eef1f8;color:#6b7591;font-style:normal;font-size:8.5px}
+.pt-card.hot{border-color:#f39a1e;box-shadow:0 0 0 3px rgba(243,154,30,.18)}
+.pt-card.hot .pt-tr{background:#fdf0d5;color:#b36b00;font-weight:700}
+.pt-card.hot b span{color:#d0640c}
+.pt-row2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.pt-gcs small+b+small,.pt-row2 .pt-card>small:last-of-type{font-weight:500;color:#6b7591;font-size:9px}
+.pt-mild{position:absolute;right:10px;top:8px;font-weight:700;font-size:10px;color:#14213d}
+.pt-mild i{display:block;width:70px;height:4px;margin-top:6px;border-radius:9px;background:linear-gradient(90deg,#f5b3b8 0 30%,transparent 30% 36%,#f3d9a6 36% 66%,transparent 66% 72%,#c9cfdb 72%)}
+.tab-scale.narrow .pt-body{grid-template-columns:62px 460px;gap:8px}
+.tab-scale.narrow .pt-card b{font-size:15px}
+.tab-scale.narrow .pt-meas{gap:9px}
+
+.pt-tr:empty{display:none}
+
+/* =================== ภาพจำลองครบแบบแอปจริง: แถบบน + แถบขั้นตอน + หุ่นร่างกาย =================== */
+.ob-bar{overflow:hidden;white-space:nowrap;gap:7px}
+.ob-who{flex:none}
+.ob-bar .ob-send,.ob-bar .ob-chip.y{display:block}
+.ob-chip.n{background:#eef1f8;color:#14213d;font-weight:600}.ob-chip.u{background:#fde8d8;color:#d0480c}
+.ob-stay{margin-left:auto;flex:none;display:flex;flex-direction:column;padding-left:10px;border-left:1px solid #e3e8f2;line-height:1.15}
+.ob-stay small{font-size:8px;color:#6b7591}.ob-stay b{font-size:11px}
+.ob-ic{flex:none;position:relative;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid #e3e8f2;color:#0b2a8f;font-size:12px}
+.ob-bell::before{content:"";width:11px;height:11px;border-radius:50% 50% 2px 2px;background:#0b2a8f}
+.ob-bell em{position:absolute;top:-3px;right:-3px;padding:0 4px;border-radius:999px;background:#e5243b;color:#fff;font-style:normal;font-size:7.5px;line-height:13px}
+.ob-send{margin-left:0;flex:none}
+.ob-rail span{font-size:7.5px;text-align:center;line-height:1.15;padding:6px 0}
+.ob-steps{justify-self:end;align-self:start;display:flex;flex-direction:column;align-items:center;gap:9px;width:70px;margin-top:10px;padding:10px 0;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(20,40,90,.06);font-size:8px;color:#6b7591;text-align:center}
+.ob-steps span{display:flex;flex-direction:column;align-items:center;gap:3px;width:62px;line-height:1.15}
+.ob-steps i{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1.5px solid #c9d1e2;font-style:normal;font-size:10px;color:#6b7591}
+.ob-steps .ok i{border:0;background:#1fa866 no-repeat center/10px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.5 2.5L10 3.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.ob-steps .st-ic{border:0}
+.ob-steps .st-on{padding:7px 2px;border-radius:9px;background:#e4ecfd;color:#0b2a8f;font-weight:800}
+.ob-body{grid-template-columns:62px 290px 300px 1fr}
+.tab-scale.narrow .ob-body{grid-template-columns:62px 205px 255px 1fr}
+/* หน้าข้อมูลผู้ป่วย */
+.pt-body{grid-template-columns:62px 600px 1fr 70px;padding-right:8px}
+.tab-scale.narrow .pt-body{grid-template-columns:62px 460px 1fr 64px}
+.pt-col{display:flex;flex-direction:column;gap:7px;margin-top:10px;min-width:0}
+.pt-col .pt-main{margin-top:0}
+.pt-main{gap:6px;padding:9px 12px}
+.pt-card{padding:7px 10px}.pt-card b{margin-top:4px;font-size:16px}
+.pt-eye{overflow:hidden}
+.pt-eye::after{content:"";position:absolute;right:0;top:0;bottom:0;width:46%;background:radial-gradient(circle at 30% 55%,#5a3a22 0 4px,#7a4a2a 4px 6px,#fff 7px 10px,transparent 11px),radial-gradient(circle at 76% 55%,#5a3a22 0 4px,#7a4a2a 4px 6px,#fff 7px 10px,transparent 11px),linear-gradient(100deg,#f8dcc6,#eab99a)}
+.pt-hist{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;font-weight:700;color:#14213d}
+.pt-hist em{font-style:normal;font-size:8.5px;font-weight:600;color:#2f5ed8;background:#eef3fd;padding:1px 7px;border-radius:6px}
+.pt-more{padding:5px;border:1px solid #d9e0ec;border-radius:999px;text-align:center;font-size:9.5px;font-weight:700}
+.pt-ai{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:#e4ecfd}
+.pt-ai small{display:block;font-size:8.5px;color:#6b7591}.pt-ai b{font-size:12px;color:#0b2a8f}
+.pt-ai i{margin-left:auto;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;color:#2f5ed8;font-style:normal}
+.pt-book{width:30px;height:20px;border-radius:4px;background:linear-gradient(135deg,#2f6fd0,#5aa0f0);transform:skewX(-14deg)}
+.pt-fig{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:34px;min-width:0}
+.pt-x{position:absolute;top:10px;right:4px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;border:1px solid #e3e8f2;font-size:10px}
+.pt-cc{position:absolute;top:44px;left:6px;display:flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(20,40,90,.12);font-size:9px;font-weight:700;z-index:1}
+.pt-cc i{width:6px;height:6px;border-radius:50%;background:#f39a1e}
+.pt-cc em{font-style:normal;padding:0 4px;border-radius:4px;background:#e4ecfd;color:#2f5ed8;font-size:8px}
+.pt-cc.xr{top:auto;bottom:66px}.pt-cc.xr i{background:#e5243b}
+.pt-man{position:relative;width:96px;height:290px;margin-top:4px}
+.pt-man i{position:absolute;display:block;background:#a9cff3}
+.pt-man .h{left:35px;top:0;width:26px;height:30px;border-radius:50%;background:#f3c7a6}
+.pt-man .t{left:24px;top:34px;width:48px;height:100px;border-radius:16px 16px 10px 10px}
+.pt-man .al{left:10px;top:40px;width:12px;height:96px;border-radius:8px;transform:rotate(7deg)}
+.pt-man .ar{right:10px;top:40px;width:12px;height:96px;border-radius:8px;transform:rotate(-7deg)}
+.pt-man .ll{left:27px;top:128px;width:19px;height:150px;border-radius:8px;background:#8fbde8}
+.pt-man .lr{right:27px;top:128px;width:19px;height:150px;border-radius:8px;background:#8fbde8}
+.pt-man .dot,.pt-man .dot2{width:10px;height:10px;border-radius:50%;background:#fff;border:3px solid #f39a1e;left:43px;top:8px}
+.pt-man .dot2{border-color:#e5243b;left:56px;top:270px}
+.pt-tg{display:flex;gap:6px;padding:4px 8px;border-radius:999px;background:#fff;border:1px solid #e3e8f2;font-size:8.5px;font-weight:700}
+.pt-tg span{display:flex;align-items:center;gap:3px}
+.pt-tg i{width:16px;height:9px;border-radius:9px;background:#c9d1e2;position:relative}
+.pt-tg i.on{background:#0b2a8f}
+.tab-scale.narrow .pt-man{transform:scale(.8);transform-origin:50% 0;margin-bottom:-58px}
+.tab-scale.narrow .pt-tg{font-size:7.5px;gap:4px;padding:3px 5px}
+
+/* รูม่านตา: ภาพใบหน้าครึ่งซีกแบบในแอป */
+.pt-eye::after{width:50%;background:no-repeat left center/cover url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120' preserveAspectRatio='xMinYMid slice'><defs><linearGradient id='s' x1='0' x2='1'><stop offset='0' stop-color='%23f6d3b8'/><stop offset='1' stop-color='%23eebc9b'/></linearGradient></defs><path d='M34 0 C22 26 30 52 22 80 C18 96 26 112 30 120 H200 V0Z' fill='url(%23s)'/><path d='M34 0 C22 26 30 52 22 80 C18 96 26 112 30 120' fill='none' stroke='%237a4b32' stroke-width='1.6'/><path d='M60 40 Q82 31 104 41' fill='none' stroke='%23d6a080' stroke-width='5' stroke-linecap='round' opacity='.55'/><path d='M128 40 Q150 31 172 40' fill='none' stroke='%23d6a080' stroke-width='5' stroke-linecap='round' opacity='.55'/><ellipse cx='118' cy='98' rx='10' ry='16' fill='%23e6ad8a' opacity='.45'/><path d='M63 64 Q82 49 101 63 Q82 73 63 64Z' fill='%23fff'/><circle cx='82' cy='62' r='7.5' fill='%238a5a2b'/><circle cx='82' cy='62' r='3.6' fill='%232b1a10'/><circle cx='84.5' cy='59.5' r='1.6' fill='%23fff'/><path d='M63 64 Q82 49 101 63' fill='none' stroke='%235e3722' stroke-width='2.2' stroke-linecap='round'/><path d='M68 70 Q82 76 96 69' fill='none' stroke='%23d9a07e' stroke-width='1.2' opacity='.7'/><path d='M131 64 Q150 49 169 63 Q150 73 131 64Z' fill='%23fff'/><circle cx='150' cy='62' r='7.5' fill='%238a5a2b'/><circle cx='150' cy='62' r='3.6' fill='%232b1a10'/><circle cx='152.5' cy='59.5' r='1.6' fill='%23fff'/><path d='M131 64 Q150 49 169 63' fill='none' stroke='%235e3722' stroke-width='2.2' stroke-linecap='round'/><path d='M136 70 Q150 76 164 69' fill='none' stroke='%23d9a07e' stroke-width='1.2' opacity='.7'/></svg>")}
+.pt-eye::after{width:62%;background-position:right center;background-size:auto 100%}
+.pt-eye small,.pt-eye b{position:relative;z-index:1}
+/* เอาภาพรูม่านตาออก */
+.pt-eye::after{content:none;display:none}

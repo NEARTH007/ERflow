@@ -148,13 +148,17 @@
     const hhmm = (add = 0) => new Date(Date.now() + add * 60000).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
     // หน้า "สังเกตอาการ" ในแท็บเล็ตจำลอง (เปิดเมื่อกด "บันทึกรอบ")
     const VITALS = [['ความดันโลหิต', '124/78 mmHg'], ['อัตราการเต้นหัวใจ', '88 ครั้ง/นาที'], ['การหายใจ', '20 ครั้ง/นาที'], ['อุณหภูมิ', '37.2 °C'], ['ออกซิเจนในเลือด', '98 %']];
+    const BAR_R = `<span class="ob-chip n">ฉุกเฉิน ผู้ป่วยตรวจโรคทั่วไป</span><span class="ob-chip u">✱ เป็นการรักษาด่วน</span><span class="ob-chip y">☺ Pain 4/10</span>
+        <span class="ob-stay"><small>อยู่ใน ER</small><b>3 ชม. 27 น.</b></span><span class="ob-ic ob-bell"><em>12</em></span><span class="ob-ic">✦</span><span class="ob-send">▣ บันทึกส่งต่อ</span>`;
+    const RAIL = on => `<div class="tp-rail ob-rail">${[['ic-grid', 'ข้อมูลซักประวัติ'], ['ic-list', 'EMR'], ['ic-list', 'คำสั่งแพทย์'], ['ic-plus', 'กิจกรรมพยาบาล'], ['ic-eye', 'ตรวจร่างกาย'], ['ic-out', 'Lab/X-Ray'], ['ic-out', 'ยา'], ['ic-grid', on === 'obs' ? 'Observe' : 'อื่น ๆ']].map((r, i) => `<span class="${(on === 'pt' && i === 0) || (on === 'obs' && i === 7) ? 'on' : ''}"><i class="${r[0]}"></i>${r[1]}</span>`).join('')}</div>`;
+    const STEPS = on => `<div class="ob-steps">${[['ประวัติ', 1], ['ตรวจร่างกาย', 0], ['สั่งการรักษา', 1], ['หัตถการ', 1], ['วินิจฉัย', 1], ['Observe', 1]].map(x => `<span class="${x[1] ? 'ok' : ''}"><i></i>${x[0]}</span>`).join('')}${on === 'obs' ? '<span class="st-on">สังเกตอาการ</span><span>พยาบาล<br>วินิจฉัย</span>' : '<span><i class="st-ic">⌂</i>Admit</span><span><i class="st-ic">▤</i>ใบรับรองแพทย์</span>'}</div>`;
     const obs = document.createElement('div'); obs.className = 'tp-obs';
     obs.innerHTML = `
       <div class="ob-bar"><span class="ob-back">‹ ภาพรวม</span><span class="tp-av ob-av"><i></i></span>
         <div class="ob-who"><b class="ob-name"></b><small class="ob-meta"></small></div>
-        <span class="ob-chip o">ESI 3 · Urgent</span><span class="ob-chip y">Pain 4/10</span><span class="ob-send">บันทึกส่งต่อ</span></div>
+        <span class="ob-chip o">ESI 3 · Urgent</span>${BAR_R}</div>
       <div class="ob-body">
-        <div class="tp-rail ob-rail"><span><i class="ic-list"></i>ซักประวัติ</span><span><i class="ic-plus"></i>คำสั่งแพทย์</span><span><i class="ic-grid"></i>กิจกรรม</span><span><i class="ic-out"></i>Lab/X-Ray</span><span class="on"><i class="ic-eye"></i>Observe</span></div>
+        ${RAIL('obs')}
         <div class="ob-left">
           <div class="ob-card"><h6>ข้อมูลการรับเข้า</h6><dl><dt>เริ่มสังเกตอาการ</dt><dd class="ob-start"></dd><dt>เตียง</dt><dd class="ob-bed"></dd><dt>แพทย์ผู้สั่ง</dt><dd>แพทย์ ทดสอบ</dd></dl></div>
           <div class="ob-card"><div class="ob-ph"><span class="ob-clock"></span><div><b class="ob-title"></b><small class="ob-every"></small></div></div><div class="ob-tl"></div></div>
@@ -166,9 +170,52 @@
           </div>
           <div class="ob-btn">บันทึก</div>
         </div>
+        ${STEPS('obs')}
       </div>
       <div class="ob-ok"><span>✓</span><b class="ob-okt"></b></div>`;
     tab.appendChild(obs);
+    const PTV = [['HR', 'hr', '88', 'bpm', '↘ 2'], ['BP', 'bp', '120/80', 'mmHg', '↘ 3'], ['RR', 'rr', '18', '/min', '↗ 1'], ['BT', 'bt', '36.8', '°C', 'คงที่'], ['SpO₂', 'spo2', '98', '%', 'คงที่'], ['DTX', 'dtx', '100', 'mg/dL', '']];
+    const pt = document.createElement('div'); pt.className = 'tp-pt';
+    pt.innerHTML = `
+      <div class="ob-bar"><span class="ob-back">‹ ภาพรวม</span><span class="tp-av ob-av"><i></i></span>
+        <div class="ob-who"><b class="pt-name"></b><small class="pt-meta"></small></div>
+        <span class="ob-chip pt-esi"></span>${BAR_R}</div>
+      <div class="pt-body">
+        ${RAIL('pt')}
+        <div class="pt-col"><div class="pt-main">
+          <div class="pt-head"><span class="pt-ic"></span><div><b>สัญญาณชีพ</b><small>วัดล่าสุด <span class="pt-time"></span></small></div><span class="pt-new">บันทึกครั้งใหม่ <i>＋</i></span></div>
+          <div class="pt-meas"><span>น้ำหนัก <b>51</b> kg</span><span>ส่วนสูง <b>164</b> cm</span><span>BMI <b>19.0</b></span><span>BSA <b>1.52</b></span></div>
+          <div class="pt-grid">${PTV.map(v => `<div class="pt-card" data-k="${v[1]}"><small>${v[0]}</small><i class="pt-tr">${v[4]}</i><b><span>${v[2]}</span> <em>${v[3]}</em></b></div>`).join('')}</div>
+          <div class="pt-row2"><div class="pt-card pt-gcs"><small>GCS</small><b><span>15</span> <em>/15</em></b><small>E4 V5 M6</small><span class="pt-mild">Mild<i></i></span></div><div class="pt-card pt-eye"><small>รูม่านตา</small><b><span>–</span></b><small>ยังไม่ประเมิน</small></div></div>
+          <div class="pt-hist"><span>⟲ ประวัติการวัด</span><em>วัดแล้ว 2 ครั้ง</em></div>
+          <div class="pt-more">ดูประวัติ ⌄</div>
+        </div>
+        <div class="pt-ai"><span class="pt-book"></span><div><small>รวบรวมข้อมูลโดย AI</small><b>สรุปภาพรวมผู้ป่วย</b></div><i>✦</i></div></div>
+        <div class="pt-fig"><span class="pt-x">✕</span>
+          <span class="pt-cc"><i></i><em>CC</em> ศีรษะ ›</span>
+          <div class="pt-man"><i class="h"></i><i class="t"></i><i class="al"></i><i class="ar"></i><i class="ll"></i><i class="lr"></i><i class="dot"></i><i class="dot2"></i></div>
+          <span class="pt-cc xr"><i></i><em>X-ray</em> ข้อเท้าซ้าย ›</span>
+          <div class="pt-tg"><span>กระดูก<i></i></span><span>อวัยวะ<i></i></span><span>หลอดเลือด<i></i></span></div>
+          <div class="pt-tg"><span>PE<i></i></span><span>CC<i class="on"></i></span><span>DX<i class="on"></i></span></div>
+        </div>
+        ${STEPS('pt')}
+      </div>`;
+    tab.appendChild(pt);
+    const openPatient = async (name, v, av) => {
+      $('.pt-name', pt).textContent = name; $('.pt-meta', pt).textContent = `QN ${qn} · HN 000${888600 + qn} · เตียง —`;
+      $('.ob-av', pt).className = 'tp-av ob-av ' + av;
+      const esi = $('.pt-esi', pt); esi.className = 'ob-chip pt-esi ' + v[2]; esi.textContent = `ESI ${v[1]} · ${v[3]}`;
+      $('.pt-time', pt).textContent = hhmm();
+      const [k, val] = v[0].replace('SpO2', 'spo2').split(' ');
+      PTV.forEach(d => { const el = $(`.pt-card[data-k="${d[1]}"]`, pt); $('span', el).textContent = d[2]; $('.pt-tr', el).textContent = d[4]; });
+      const hot = $(`.pt-card[data-k="${k.toLowerCase()}"]`, pt);
+      if (hot) { $('span', hot).textContent = val.replace('%', ''); $('.pt-tr', hot).textContent = '↗ 1'; }
+      tab.classList.add('pt-on'); await sleep(3000);
+      const back = $('.ob-back', pt);
+      moveTo(back, back.offsetWidth / 2, back.offsetHeight / 2); await sleep(700);
+      tap(); await sleep(250);
+      tab.classList.remove('pt-on'); await sleep(500);
+    };
     if (toast) tab.appendChild(toast); // กล่องแจ้งเตือนอยู่ในภาพจำลองเหมือนส่วนอื่น
     const setObs = (bed, who, av, every, r, all) => {
       $('.ob-name', obs).textContent = who; $('.ob-meta', obs).textContent = `เตียง ${bed} · HN 0008886${14 + r}`;
@@ -246,11 +293,12 @@
         $('.tp-vit b', c).textContent = v[0];
         $('.tp-body > small', c).textContent = 'ฉุกเฉิน ผู้ป่วยตรวจโรคทั่วไป';
         const tagB = $('.tp-tag b', g); tagB.textContent = wrap.children.length;
-        await sleep(900); c.classList.remove('pick');
+        await sleep(700); c.classList.remove('pick');
+        await openPatient(name, v, n % 2 ? 'm1' : 'f1');
         cursor.style.transform = 'translate(720px,430px)';
         qn++;
         await sleep(1400);
-        if (n % 2 === 1) await showAlert(); else await sleep(2200);
+        if (n % 2 === 1) await showAlert(); else await sleep(1400);
       }
     };
     setTimeout(run, 1800);
